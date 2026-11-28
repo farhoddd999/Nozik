@@ -3,6 +3,7 @@
 // next time feedback arrives or when the owner opens /api/telegram.
 import { getStore } from "@netlify/blobs";
 import { notify } from "./telegram.mjs";
+import { lines } from "./visitor.mjs";
 
 // Answers Nozik can give at the end of the letter (kind: "javob").
 export const CHOICES = ["Kechirdim", "Gaplashaylik", "Menga vaqt kerak", "Hali bilmayman"];
@@ -10,8 +11,8 @@ export const CHOICES = ["Kechirdim", "Gaplashaylik", "Menga vaqt kerak", "Hali b
 export const when = (ts) => new Date(ts).toLocaleString("uz-UZ", { timeZone: "Asia/Tashkent" });
 const format = (f) =>
   f.kind === "javob"
-    ? `💌 Kechirim xatiga javob\nJavob: ${f.choice}\nVaqt: ${when(f.ts)}${f.message ? `\n\n${f.message}` : ""}`
-    : `💌 Nozik uchun sayti: yangi fikr\nKimdan: ${f.name || "ismsiz"}\nVaqt: ${when(f.ts)}\n\n${f.message}`;
+    ? `💌 Kechirim xatiga javob\nJavob: ${f.choice}\nVaqt: ${when(f.ts)}${lines(f.who)}${f.message ? `\n\n${f.message}` : ""}`
+    : `💌 Nozik uchun sayti: yangi fikr\nKimdan: ${f.name || "ismsiz"}\nVaqt: ${when(f.ts)}${lines(f.who)}\n\n${f.message}`;
 
 export const feedbackStore = () => getStore({ name: "feedback", consistency: "strong" });
 

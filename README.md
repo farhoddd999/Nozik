@@ -100,16 +100,23 @@ Every page, photo, the song and the backend are locked. Opening any link shows
   guess it over days. For a stronger lock, set `SITE_PIN` to a longer number (the
   keypad accepts only 4 digits, so also change `N=4` in `site/lock.html`).
 
-## Visit counter
+## Visit counter and where visitors come from
 
-The site counts visits anonymously (`netlify/functions/visit.mjs`): one count per
-browser visit, stored only as a date. No names, IP addresses or device details are
-kept, and the footer says so. Your own browser is never counted once you have opened
-the admin link. With `TANQID_ADMIN_KEY` set, open `/?admin=<key>#tanqid` to see
+The site counts visits (`netlify/functions/visit.mjs`): one per browser visit. With
+each visit, each lock-code try and each message, it records the time, the rough city
+and country (Netlify estimates them from the connection, so they can be wrong) and the
+device type, phone model when the browser shares it, and the app it was opened in
+(`netlify/lib/visitor.mjs`). The IP address is never kept or sent. The site footer and
+the lock screen tell visitors this. Records from before this was added have no city or
+device; that information was never collected, so it cannot be recovered.
+
+Your own browser is never counted once you have opened the admin link. With `TANQID_ADMIN_KEY` set, open `/?admin=<key>#tanqid` to see
 today, the last 7 days, the total and a 14-day chart at the top of the Tanqid page,
-plus how many times the lock code was entered right and wrong. When someone enters
-the right code, you also get a Telegram message with the time (and how many wrong
-tries came just before). Your own tries are never counted.
+plus how many times the lock code was entered right and wrong, and the 20 latest
+events (visits, right and wrong codes) with time, city and device. Every wrong and
+right code also sends you a Telegram message with the time, city and device, and all
+other Telegram messages (feedback, the reply to the letter, Tanqid posts) carry the
+same lines. Your own tries are never counted.
 
 ## Moderating Tanqid
 

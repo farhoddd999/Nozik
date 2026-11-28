@@ -11,6 +11,8 @@ import { json, clean, readJson } from "../lib/http.mjs";
 import { unlocked } from "../lib/auth.mjs";
 import { notify } from "../lib/telegram.mjs";
 import { isAdmin } from "../lib/admin.mjs";
+import { when } from "../lib/feedback.mjs";
+import { who, lines } from "../lib/visitor.mjs";
 
 const MAX_TEXT = 1000;
 const MAX_NAME = 40;
@@ -32,7 +34,7 @@ const publicView = (items, token) => {
   return items.map(({ owner, ...item }) => ({ ...item, mine: h !== null && owner === h }));
 };
 
-export default async (req) => {
+export default async (req, context) => {
   if (!unlocked(req)) return json({ error: "locked" }, 401);
   const store = getStore({ name: "tanqid", consistency: "strong" });
 
@@ -57,7 +59,7 @@ export default async (req) => {
     const item = { id: randomUUID(), side, text, by: clean(body.by, MAX_NAME) || "Mehmon", ts: Date.now(), owner };
     await store.setJSON(`i/${item.ts}-${item.id}`, item);
     await notify(
-      `📝 Tanqid sahifasida yangi yozuv\n${item.by} · ${side === "me" ? "Farkhod haqida" : "Nozik haqida"}\n\n${text}`,
+      `📝 Tanqid sahifasida yangi yozuv\n${item.by} · ${side === "me" ? "Farkhod haqida" : "Nozik haqida"}\nVaqt: ${when(item.ts)}${lines(who(req, context, body.model))}\n\n${text}`,
     );
   } else if (body.action === "edit" || body.action === "delete") {
     const id = clean(body.id, 80);

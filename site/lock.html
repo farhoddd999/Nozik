@@ -34,7 +34,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1c0a14;--bg2:#40142b;--ink:#ffeef3;--mut:#e0a9bc;--rose:#ff8fb1;--hd:#ffb3c8;--gold:#e7c27a;--key:rgba(58,20,40,.42);--keyb:rgba(255,143,177,.24);--keyp:rgba(120,40,78,.75);--keyh:rgba(255,220,232,.1);--keys:rgba(0,0,0,.2);color-scheme:dark}}
 :root[data-theme="dark"]{--bg1:#1c0a14;--bg2:#40142b;--ink:#ffeef3;--mut:#e0a9bc;--rose:#ff8fb1;--hd:#ffb3c8;--gold:#e7c27a;--key:rgba(58,20,40,.42);--keyb:rgba(255,143,177,.24);--keyp:rgba(120,40,78,.75);--keyh:rgba(255,220,232,.1);--keys:rgba(0,0,0,.2);color-scheme:dark}
 html{height:100%}
-body{margin:0;min-height:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;font:16px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1) 72%) var(--bg1);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font:16px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1) 72%) var(--bg1);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .orb{position:fixed;border-radius:50%;filter:blur(40px);pointer-events:none;animation:fl 14s ease-in-out infinite alternate}
 .q1{width:38vmax;height:38vmax;left:-12vmax;top:-10vmax;background:radial-gradient(circle,rgba(255,150,185,.5),transparent 65%)}
 .q2{width:42vmax;height:42vmax;right:-14vmax;bottom:-16vmax;background:radial-gradient(circle,rgba(255,226,196,.7),transparent 65%)}
@@ -44,6 +44,7 @@ body{margin:0;min-height:100%;min-height:100dvh;display:flex;align-items:center;
 main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));transition:opacity .55s ease,transform .55s ease}
 .top{display:flex;flex-direction:column;align-items:center}
 body.in main{opacity:0;transform:scale(1.03)}
+body.in .note{opacity:0;transition:opacity .4s}
 
 .swan{width:clamp(100px,28vw,136px);margin-bottom:4px}
 .swan svg{display:block;width:100%;height:auto;overflow:visible}
@@ -75,6 +76,7 @@ h1.sw{opacity:0;transform:translateY(6px)}
 .keys button:focus{outline:none}
 .keys button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .keys.off button{opacity:.4;cursor:default}
+.note{position:relative;z-index:1;max-width:30em;margin:0;padding:0 16px max(12px,env(safe-area-inset-bottom));text-align:center;font:600 11.5px/1.45 Manrope,sans-serif;color:var(--mut);opacity:.85}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media(max-height:640px){.swan{display:none}}
@@ -99,6 +101,7 @@ h1.sw{opacity:0;transform:translateY(6px)}
 <span aria-hidden="true"></span><button type="button" data-k="0">0</button><button type="button" data-k="del" class="del" aria-label="Oʻchirish"><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5h15.5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H9L1.5 10Z"/><path d="m13.5 6.5 7 7m0-7-7 7"/></svg></button>
 </div>
 </main>
+<footer class="note">Kod terilganda taxminiy shahar, vaqt va qurilma turi sayt egasiga yuboriladi.</footer>
 <script>
 (()=>{
 const N=4,T2='Yarashganimizda kodini bila olasan';
@@ -107,6 +110,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store=(s,k,v)=>{try{const o=window[s];if(v===undefined)return o.getItem(k);if(v===null)o.removeItem(k);else o.setItem(k,v)}catch(e){}};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const own=(()=>{if(/[?&]admin=/.test(location.search))return true;try{return !!JSON.parse(localStorage.getItem('tanqid_admin')||'null')}catch(e){return false}})(); // the owner's own tries are not counted
+const model=(async()=>{try{const h=navigator.userAgentData&&await navigator.userAgentData.getHighEntropyValues(['model']);return(h&&h.model)||''}catch(e){return''}})();
 let code='',busy=false,wrong=+store('sessionStorage','lock_wrong')||0,until=0;
 
 function say(t){
@@ -143,7 +147,7 @@ async function send(){
  busy=true;
  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
  let r=null,j={};
- try{r=await fetch('/api/unlock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:code,quiet:own}),credentials:'same-origin',signal:ac.signal});j=await r.json().catch(()=>({}))}catch(e){}
+ try{r=await fetch('/api/unlock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:code,quiet:own,model:await model}),credentials:'same-origin',signal:ac.signal});j=await r.json().catch(()=>({}))}catch(e){}
  clearTimeout(to);
  if(r&&r.ok&&j.ok){enter();return}
  if(!r||r.status>=500){wait.textContent='Aloqa yoʻq, yana urinib koʻr';setTimeout(()=>{if(!until)wait.textContent=''},3000);shake();return}
