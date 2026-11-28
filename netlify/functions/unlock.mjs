@@ -1,8 +1,8 @@
 // POST /api/unlock  {pin, quiet}  -> sets the unlock cookie when the code is right.
 //
 // Each wrong and each right code is recorded (time, rough city, device) for the
-// owner's private panel and sent to the owner's Telegram. The lock screen tells
-// visitors this. The owner's own browser sends quiet:true and is never counted.
+// owner's private panel and sent to the owner's Telegram (the site footer tells
+// visitors this). The owner's own browser sends quiet:true and is never counted.
 //
 // Guessing is made slow: every wrong code is answered after a short pause, and
 // after MAX_WRONG wrong codes in WINDOW the same connection has to wait until

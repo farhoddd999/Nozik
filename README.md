@@ -106,8 +106,8 @@ The site counts visits (`netlify/functions/visit.mjs`): one per browser visit. W
 each visit, each lock-code try and each message, it records the time, the rough city
 and country (Netlify estimates them from the connection, so they can be wrong) and the
 device type, phone model when the browser shares it, and the app it was opened in
-(`netlify/lib/visitor.mjs`). The IP address is never kept or sent. The site footer and
-the lock screen tell visitors this. Records from before this was added have no city or
+(`netlify/lib/visitor.mjs`). The IP address is never kept or sent. The site footer tells
+visitors this. Records from before this was added have no city or
 device; that information was never collected, so it cannot be recovered.
 
 Your own browser is never counted once you have opened the admin link. With `TANQID_ADMIN_KEY` set, open `/?admin=<key>#tanqid` to see

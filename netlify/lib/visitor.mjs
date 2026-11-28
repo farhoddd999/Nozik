@@ -1,5 +1,5 @@
 // Rough, honest description of where a request comes from, for the owner's
-// Telegram messages and private panel (the site's footer and lock screen say so):
+// Telegram messages and private panel (the site's footer says so):
 //   - city and country, as Netlify estimates them from the connection
 //   - device type, phone model when the browser shares it, and the app/browser
 // The IP address itself is never kept or sent.
