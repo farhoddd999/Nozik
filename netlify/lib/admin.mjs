@@ -4,8 +4,11 @@ import { createHash, timingSafeEqual } from "node:crypto";
 
 const hash = (text) => createHash("sha256").update(String(text)).digest("hex");
 
+export const adminKey = () => (process.env.TANQID_ADMIN_KEY || "").trim();
+
 export function isAdmin(key) {
-  const admin = process.env.TANQID_ADMIN_KEY || "";
+  const admin = adminKey();
+  key = String(key || "").trim();
   if (admin.length < 12 || !key) return false;
   return timingSafeEqual(Buffer.from(hash(key)), Buffer.from(hash(admin)));
 }

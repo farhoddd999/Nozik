@@ -3,7 +3,7 @@
 // It checks each step, says in plain words what is wrong, connects the owner's
 // chat, sends a test message and then delivers any saved feedback.
 // Add &reset=1 to forget the remembered chat and look it up again.
-import { isAdmin } from "../lib/admin.mjs";
+import { isAdmin, adminKey } from "../lib/admin.mjs";
 import { tg, botToken, owner, lookupChat, savedChat, saveChat, forgetChat, send } from "../lib/telegram.mjs";
 import { deliverPending } from "../lib/feedback.mjs";
 
@@ -30,9 +30,14 @@ ${again ? `<p><a href="${esc(again)}">Check again</a></p>` : ""}</main></body></
 
 export default async (req) => {
   const url = new URL(req.url);
-  const key = url.searchParams.get("key") || "";
+  const key = (url.searchParams.get("key") || "").trim();
   if (!isAdmin(key)) {
-    return page([["bad", "The key in the link is missing or wrong. Use the value of <b>TANQID_ADMIN_KEY</b> from Netlify, and make sure a deploy has run since you added it."]]);
+    if (adminKey().length < 12) {
+      return page([["bad", "The site has no admin key yet: <b>TANQID_ADMIN_KEY</b> is missing in Netlify or shorter than 12 characters. Set it (12+ letters, numbers or hyphens), then deploy."]]);
+    }
+    return page([["bad", key
+      ? `The key in the link (${key.length} characters) does not match <b>TANQID_ADMIN_KEY</b>. Check capital and small letters, and that nothing is missing or added. The link should end with <code>?key=</code> followed by the key, without &lt; &gt;.`
+      : "There is no key in the link. It should end with <code>/api/telegram?key=</code> followed by the value of <b>TANQID_ADMIN_KEY</b>."]]);
   }
   const again = `/api/telegram?key=${encodeURIComponent(key)}`;
   const rows = [];
