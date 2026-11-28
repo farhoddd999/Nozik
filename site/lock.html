@@ -106,6 +106,7 @@ const $=s=>document.querySelector(s),msg=$('#msg'),row=$('#code'),dots=[...row.c
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store=(s,k,v)=>{try{const o=window[s];if(v===undefined)return o.getItem(k);if(v===null)o.removeItem(k);else o.setItem(k,v)}catch(e){}};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const own=(()=>{if(/[?&]admin=/.test(location.search))return true;try{return !!JSON.parse(localStorage.getItem('tanqid_admin')||'null')}catch(e){return false}})(); // the owner's own tries are not counted
 let code='',busy=false,wrong=+store('sessionStorage','lock_wrong')||0,until=0;
 
 function say(t){
@@ -142,7 +143,7 @@ async function send(){
  busy=true;
  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
  let r=null,j={};
- try{r=await fetch('/api/unlock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:code}),credentials:'same-origin',signal:ac.signal});j=await r.json().catch(()=>({}))}catch(e){}
+ try{r=await fetch('/api/unlock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:code,quiet:own}),credentials:'same-origin',signal:ac.signal});j=await r.json().catch(()=>({}))}catch(e){}
  clearTimeout(to);
  if(r&&r.ok&&j.ok){enter();return}
  if(!r||r.status>=500){wait.textContent='Aloqa yoʻq, yana urinib koʻr';setTimeout(()=>{if(!until)wait.textContent=''},3000);shake();return}

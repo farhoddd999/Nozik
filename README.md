@@ -14,8 +14,8 @@ engines, and the whole site is locked behind a 4-digit code (see **The lock** be
 | `site/lock.html` | The lock screen with the number keypad, shown until the right code is entered. |
 | `site/404.html` | "Page not found" page. |
 | `netlify/edge-functions/lock.js` | Runs before every request and keeps the site locked until the code is entered. |
-| `netlify/functions/` | Small backend: unlocking (`unlock.mjs`), shared Tanqid posts (`tanqid.mjs`), feedback to Telegram (`feedback.mjs`) and the visit counter (`visit.mjs`). Data is stored in Netlify Blobs. |
-| `netlify/lib/` | Shared code for the backend (lock cookie, Telegram, request helpers). |
+| `netlify/functions/` | Small backend: unlocking (`unlock.mjs`), shared Tanqid posts (`tanqid.mjs`), feedback to Telegram (`feedback.mjs`), the visit counter (`visit.mjs`) and the Telegram check page (`telegram-check.mjs`). Data is stored in Netlify Blobs. |
+| `netlify/lib/` | Shared code for the backend (lock cookie, Telegram, saved feedback, request helpers). |
 | `netlify.toml` | Netlify settings: publish `site/`, fill the site address into the link preview, headers, functions. |
 | `site/photos/` | Photos on the memories timeline (metadata removed, two sizes each). |
 
@@ -31,7 +31,7 @@ Build settings come from `netlify.toml`; nothing needs to be set by hand except:
 
 | Environment variable | Needed? | What it does |
 |---|---|---|
-| `TELEGRAM_BOT_TOKEN` | Yes, for feedback | Token of the Telegram bot made with @BotFather. Send the bot any message once so it can find your chat. |
+| `TELEGRAM_BOT_TOKEN` | Yes, for Telegram | Token of the Telegram bot made with @BotFather. The name must be exactly this, in capital letters. See **Telegram** below. |
 | `TANQID_ADMIN_KEY` | Optional | Any secret of 12+ characters. Open the site once as `https://<site>/?admin=<key>` and that browser can delete any Tanqid post. |
 | `TELEGRAM_CHAT_ID` | Optional | Skips the automatic chat lookup. |
 | `TELEGRAM_USERNAME` | Optional | Defaults to `ffarxod`. |
@@ -59,6 +59,24 @@ All texts are in `site/index.html`:
 | Bear chatbot replies | `function local(s)` |
 | Reply to the letter: thank-you texts | `const MSG=` (the answer buttons are in `id="reply"`; the same answers are listed in `CHOICES` in `netlify/functions/feedback.mjs`) |
 | Photos for favourites | `const PH=` (Wikimedia Commons file names) |
+
+## Telegram
+
+Feedback, replies to the letter, new Tanqid posts and "someone entered the code"
+messages are sent to Farkhod's Telegram through a bot.
+
+1. In Telegram, open @BotFather → `/mybots` → your bot → **API Token** (or `/newbot`
+   for a new bot) and copy the token, e.g. `1234567890:AAH…`.
+2. In Netlify → Environment variables, add `TELEGRAM_BOT_TOKEN` with the token as
+   the value (nothing before or after it), then deploy.
+3. From your own Telegram account (@ffarxod), open the bot and press **Start**.
+4. Open `https://<site>/api/telegram?key=<TANQID_ADMIN_KEY>`. The page checks every
+   step and says in plain words what to fix. When everything is right it remembers
+   your chat, sends a test message and delivers any feedback that was waiting.
+
+Telegram keeps a bot's messages for only 24 hours, so open the check page within a
+day of pressing Start. If you change bots or accounts, open it with `&reset=1` at the
+end. Feedback is always saved first, so nothing is lost while Telegram is not set up.
 
 ## The lock
 
@@ -88,7 +106,10 @@ The site counts visits anonymously (`netlify/functions/visit.mjs`): one count pe
 browser visit, stored only as a date. No names, IP addresses or device details are
 kept, and the footer says so. Your own browser is never counted once you have opened
 the admin link. With `TANQID_ADMIN_KEY` set, open `/?admin=<key>#tanqid` to see
-today, the last 7 days, the total and a 14-day chart at the top of the Tanqid page.
+today, the last 7 days, the total and a 14-day chart at the top of the Tanqid page,
+plus how many times the lock code was entered right and wrong. When someone enters
+the right code, you also get a Telegram message with the time (and how many wrong
+tries came just before). Your own tries are never counted.
 
 ## Moderating Tanqid
 

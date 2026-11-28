@@ -14,3 +14,6 @@ export async function readJson(req) {
     return null;
   }
 }
+
+// Calendar day in Tashkent (UTC+5), e.g. "2026-11-28".
+export const day = (ts) => new Date(ts + 5 * 36e5).toISOString().slice(0, 10);

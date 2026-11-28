@@ -2,14 +2,12 @@
 // POST: the page reports one visit per browser session. Only "a visit happened
 // on this day" is stored: no names, no IP addresses, no device details.
 // GET:  the owner (with the admin key) sees today, the last 7 days, the total
-// and the last 14 days.
+// and the last 14 days, plus how often the lock code was entered right/wrong.
 import { getStore } from "@netlify/blobs";
 import { randomUUID } from "node:crypto";
-import { json } from "../lib/http.mjs";
+import { json, day } from "../lib/http.mjs";
 import { unlocked } from "../lib/auth.mjs";
 import { isAdmin } from "../lib/admin.mjs";
-
-const day = (ts) => new Date(ts + 5 * 36e5).toISOString().slice(0, 10); // date in Tashkent
 
 export default async (req) => {
   if (!unlocked(req)) return json({ error: "locked" }, 401);
@@ -30,6 +28,13 @@ export default async (req) => {
       perDay[d] = (perDay[d] || 0) + 1;
     }
     const now = Date.now();
+    // Lock code entries: r/<day>/... (right) and w/<day>/... (wrong)
+    const codes = async (prefix) => {
+      const { blobs: list } = await getStore({ name: "unlock", consistency: "strong" }).list({ prefix: `${prefix}/` });
+      const days = list.map((b) => b.key.slice(prefix.length + 1, prefix.length + 11));
+      const week = new Set(Array.from({ length: 7 }, (_, i) => day(now - i * 864e5)));
+      return { today: days.filter((d) => d === day(now)).length, last7: days.filter((d) => week.has(d)).length, total: days.length };
+    };
     const days = [];
     for (let i = 13; i >= 0; i--) {
       const d = day(now - i * 864e5);
@@ -40,6 +45,8 @@ export default async (req) => {
       last7: days.slice(-7).reduce((sum, x) => sum + x.n, 0),
       total: blobs.length,
       days,
+      right: await codes("r"),
+      wrong: await codes("w"),
     });
   }
 
