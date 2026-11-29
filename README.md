@@ -18,6 +18,7 @@ engines, and the whole site is locked behind a 4-digit code (see **The lock** be
 | `netlify/lib/` | Shared code for the backend (lock cookie, Telegram, saved feedback, request helpers). |
 | `netlify.toml` | Netlify settings: publish `site/`, fill the site address into the link preview, headers, functions. |
 | `site/photos/` | Photos on the memories timeline (metadata removed, two sizes each). |
+| `site/photos/icons/` | Small round photos in the private panel (eye = visit, open lock = right code, X sign = wrong code), from Wikimedia Commons; the panel shows their authors and licenses. |
 
 The 3D flower uses three.js, loaded in the background from cdnjs, so the page works
 even before (or without) it. Photos of the favourites come from Wikimedia Commons.
