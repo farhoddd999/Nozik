@@ -8,7 +8,7 @@ engines, and the whole site is locked behind a 4-digit code (see **The lock** be
 | Path | What it is |
 |---|---|
 | `site/` | Everything visitors get. This folder is what Netlify publishes. |
-| `site/index.html` | The whole site in one file: pages, styles and scripts. |
+| `site/index.html` | The whole site in one file: pages, styles and scripts. Pages in order: Bosh, Sevimlilaring, Xotiralar, Tanqid, Kechirim (the letter), Vaʼdalarim, Oʻyinlar (games and the quiz, optional), and Aloqa. |
 | `site/song.m4a` | Background song (Ravyn Lenae — Love Me Not), loaded only when music starts. |
 | `site/og.jpg`, icons, `manifest.webmanifest` | Link preview picture, browser/home-screen icons. |
 | `site/lock.html` | The lock screen with the number keypad, shown until the right code is entered. |
@@ -48,9 +48,9 @@ All texts are in `site/index.html`:
 | What | Search for |
 |---|---|
 | Favourites (names, facts, links, personal notes `p:`) | `const FV=[` |
-| Farkhod's lines on the bear's postcards | `const Q=[` (the first line is kept for the end of the letter) |
+| Farkhod's lines on the bear's postcards | `const Q=[` (the bear only shows them when she taps it; on 24 July it greets her by itself) |
 | Wishes in "Orzu mashinasi" | `const WS=[` |
-| Quiz questions | `const Qz=[` |
+| Quiz questions (at the end of the Oʻyinlar page) | `const Qz=[` |
 | Starting Tanqid entries | `const SEED=[` |
 | Memories timeline (and its photo) | `id="p-xotira"` |
 | The letter | `id="p-kechirim"` |
@@ -63,7 +63,7 @@ All texts are in `site/index.html`:
 
 ## Telegram
 
-Feedback, replies to the letter, new Tanqid posts and "someone entered the code"
+Replies to the letter, new Tanqid posts and "someone entered the code"
 messages are sent to Farkhod's Telegram through a bot.
 
 1. In Telegram, open @BotFather → `/mybots` → your bot → **API Token** (or `/newbot`
@@ -83,7 +83,7 @@ end. Feedback is always saved first, so nothing is lost while Telegram is not se
 
 Every page, photo, the song and the backend are locked. Opening any link shows
 `site/lock.html` instead: the sentence above the code line is
-"Bilaman haliyam kuzatyapsan" and, after the first wrong try,
+"Bilaman, hali ham kirib turasan" and, after the first wrong try,
 "Yarashganimizda kodini bila olasan" (both are in `site/lock.html`).
 
 - The code is checked on the server (`netlify/functions/unlock.mjs`), never in the
