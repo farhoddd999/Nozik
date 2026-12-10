@@ -114,11 +114,11 @@ p{margin:.5em 0}.mut{color:var(--mut);font-size:15px}
 #pol{position:relative;height:330px;margin:14px 0 4px;cursor:pointer}
 .po{position:absolute;left:50%;top:0;margin-left:-130px;width:260px;height:290px;box-sizing:border-box;object-fit:cover;object-position:50% 35%;background:#fff;border:10px solid #fff;border-bottom-width:36px;border-radius:6px;box-shadow:0 12px 30px rgba(74,20,45,.3);transition:.6s}
 .vid{width:100%;max-height:340px;border-radius:16px;margin-top:10px;background:#000}
-#arena{position:relative;height:300px;overflow:hidden;border-radius:22px;background:rgba(255,255,255,.2);border:1px solid var(--ln);margin-top:12px}
-.fall{position:absolute;top:-56px;font-size:40px;background:none;border:0;padding:8px;cursor:pointer;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(370px) rotate(50deg)}}
-#cnt{font:700 26px 'Cormorant Garamond',serif;color:var(--hd);margin-top:8px}
-.opt{display:block;width:100%;margin-top:10px}#qn{min-height:3em;color:var(--hd);font-weight:600}
+
+
+
+
+
 .on .ap p{animation:up 1.1s calc(var(--i)*1.7s + .6s) both;font-size:17px}
 .on .ap h3{animation:up 1.2s 6.2s both;margin-top:14px}.on .ap .b{animation:up 1s 8s both}
 .pr{list-style:none;padding:0;margin:14px 0;text-align:left}.pr li{padding:12px 14px;margin-top:8px;border:1px solid var(--ln);border-radius:16px;background:var(--glass)}
@@ -162,7 +162,7 @@ p{margin:.5em 0}.mut{color:var(--mut);font-size:15px}
 .big{font:700 clamp(40px,7vw,76px)/1 'Cormorant Garamond',serif;color:var(--hd);margin:.5em 0}
 .ft{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:20px;padding-top:24px;border-top:1px solid var(--ln)}.ft .b{margin:0;padding:12px 20px}.cr{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
 .ctr{text-align:center}.mx{max-width:680px;margin-left:auto;margin-right:auto}
-#arena{max-width:560px;margin:12px auto 0}
+
 .pc2{display:flex;gap:10px;flex-wrap:wrap;margin:0}
 #det{position:fixed;inset:0;z-index:25;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 96px) 16px 40px;background:linear-gradient(180deg,var(--bg2),var(--bg1) 60%) var(--bg1);opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
 #det.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -198,17 +198,17 @@ p{margin:.5em 0}.mut{color:var(--mut);font-size:15px}
 @media(min-width:700px){.two2{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.hp1{right:-3%;top:-6%;width:110px}.hp2{left:-3%;right:auto;bottom:-6%;width:90px}.stats b{font-size:30px}}
 
-#cs{width:100%;max-width:460px;display:block;margin:0 auto;color:var(--gold)}
+
 .tw{fill:var(--gold);animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
-.st{cursor:pointer;transform-box:fill-box;transform-origin:center}.st .sc{fill:var(--rose);filter:drop-shadow(0 0 4px var(--rose));transform-box:fill-box;transform-origin:center}
-.st text{font:600 9px Manrope,sans-serif;fill:var(--mut);pointer-events:none}.st.nx .sc{animation:pl 1s ease-in-out infinite alternate}@keyframes pl{to{transform:scale(1.5);fill:#fff}}
-.st.on .sc{fill:var(--gold);animation:none}.st.bad{animation:sk .3s}@keyframes sk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.ln{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:200;stroke-dashoffset:200;animation:dr .6s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+
+
+
+
 .hf{transition:fill-opacity 1.6s}
-#sky{position:relative;height:340px;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,200,220,.22));border:1px solid var(--ln)}
-.bl{position:absolute;bottom:-90px;width:52px;height:64px;border:0;padding:0;cursor:pointer;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),transparent 38%),var(--c);box-shadow:inset -6px -8px 14px rgba(138,35,70,.18)}
-.bl::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:26px;background:var(--gold)}
-#sm{min-height:2.6em;margin:14px 0 4px;font:700 clamp(26px,5vw,38px)/1.2 'Cormorant Garamond',Georgia,serif;color:var(--hd);word-break:break-word}
+
+
+
+
 #bmenu{position:absolute;left:50%;top:100%;transform:translateX(-50%) scale(.8);display:flex;flex-direction:column;gap:6px;margin-top:4px;opacity:0;visibility:hidden;transition:.35s cubic-bezier(.2,.9,.3,1.3)}
 #bear.mn #bmenu{opacity:1;visibility:visible;transform:translateX(-50%)}#bear.up #bmenu{top:auto;bottom:100%;margin:0 0 4px}
 #bmenu button{white-space:nowrap;font:600 13px Manrope,sans-serif;border:1px solid var(--ln);background:var(--nav);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:99px;padding:8px 14px;cursor:pointer;box-shadow:0 6px 18px rgba(138,35,70,.2)}
@@ -237,7 +237,7 @@ p{margin:.5em 0}.mut{color:var(--mut);font-size:15px}
 .fb button{font:600 14px Manrope,sans-serif;color:#ffe9ee;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:10px 18px;cursor:pointer;margin:4px 6px 4px 0}
 .fb button:hover{background:rgba(255,255,255,.22)}.fb button:focus-visible{outline:3px solid #e7c27a;outline-offset:2px}
 .fu{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}.fu .fk{background:#ffe9ee;color:#5a1126;border:0}
-.gbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.gbtn .b{margin:6px 0}.gp{margin-top:22px}
+
 .crl{margin:10px 0}.cri{padding:12px 14px;margin:10px 0;border:1px solid var(--ln);border-radius:16px;background:var(--glass)}.cri small{display:block;color:var(--mut);margin-top:6px}
 .ca{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.ca .b{margin:0;padding:8px 16px;font-size:13px}
 .crt{width:100%;box-sizing:border-box;font:16px Manrope,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--glass);color:var(--ink);resize:vertical;display:block;margin:10px 0}
@@ -307,9 +307,9 @@ body.i3d .intro{display:flex;flex-direction:column;align-items:center;justify-co
 .tn{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;background:var(--ln);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
 .tn img{width:100%;height:100%;object-fit:cover;display:block}.tn i{display:none;font-style:normal;font-size:18px}.tn.nf img{display:none}.tn.nf i{display:block}
 .tn.big{width:84px;height:84px;display:flex;margin:0 auto 12px}.tn.big i{font-size:40px}
-.gbtn .b{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 7px}
-.fall img{display:block;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 18px rgba(138,35,70,.3);pointer-events:none;-webkit-user-drag:none}
-#wm{display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+
+
 
 /* little leaves, all parallel */
 .leaves{text-align:center}.leaves .lead{margin-left:auto;margin-right:auto}
@@ -431,9 +431,9 @@ body:not(.flfull) #fname.on:not(.fnt){opacity:0}
 
 /* taps: no blue browser highlight, no accidental text/image selection on controls, no double-tap delay */
 html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button,a,[role="button"],.lk,.fc,.hc,.brand,.st,.swan,.gbtn,#arena,#sky,#cs,.fall,.bl,.rch,.sc,#np,#fname{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,a,[role="button"],.lk,.fc,.hc,.brand,.swan,.gmc,.rch,.sc,#np,#fname{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img,svg{-webkit-user-drag:none}
-button img,.fc img,.fall img,.tn img{pointer-events:none}
+button img,.fc img,.tn img,.gmi svg{pointer-events:none}
 
 /* timeline photo: a small polaroid, tap to view full screen */
 .tph{margin:14px 0 4px;width:min(300px,72vw)}
@@ -497,6 +497,16 @@ body.lopen #lbody{animation:lin .9s ease both}
 .vt{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px}.vt caption{text-align:left;font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 0 4px}
 .vt th,.vt td{padding:7px 4px;border-top:1px solid var(--ln)}.vt th{text-align:left;font-weight:600}.vt thead th{border-top:0;text-align:center;font:600 11px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .vt thead td{border-top:0}
+.gms{display:grid;gap:12px;max-width:880px;margin:0 auto}
+@media(min-width:721px){.gms{grid-template-columns:1fr 1fr}}
+.gmc{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:16px 18px;border-radius:24px;border:1px solid var(--ln);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(106,21,48,.08);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gmc:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(106,21,48,.16)}.gmc:active{transform:scale(.98)}
+.gmc:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.gmi{flex:none;width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,214,228,.6));box-shadow:inset 0 0 0 1px var(--ln)}
+.gmi svg{width:52px;height:52px;display:block}
+.gmt b{display:block;font:700 25px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--hd)}
+.gmt small{display:block;margin:4px 0 6px;font-size:14px;line-height:1.45;color:var(--ink);opacity:.86}
+.gmt em{display:block;font:600 12.5px/1.3 Manrope,sans-serif;font-style:normal;color:var(--goldt);min-height:1.3em}
 .vrh{margin:16px 0 4px;font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .vr{list-style:none;margin:0 0 6px;padding:0 4px 0 0;max-height:330px;overflow:auto;overscroll-behavior:contain}.vr:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:8px}
 .vr li{display:flex;gap:12px;align-items:center;padding:8px 2px;border-top:1px solid var(--ln)}.vr .vi{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:16px;background:var(--glass);border:1px solid var(--ln);box-shadow:0 2px 8px rgba(138,35,70,.12)}.vr .vi img{display:block;width:100%;height:100%;object-fit:cover}
@@ -534,9 +544,9 @@ body.lopen #lbody{animation:lin .9s ease both}
 <section class="pg" id="p-xotira"><div class="wrap"><div class="sec rv"><div class="band"></div><h2>Qanday boshlangan edi</h2><p class="lead">Katta voqealar emas, mayda lahzalar bizni bogʻlagan edi.</p></div>
 <ul class="tl">
 <li class="rv"><small>2022</small><h3>Yangi maktab</h3><p>2022-yilda ikkalamiz ham yangi ixtisoslashtirilgan maktabga kelgan edik. Oddiy bir kun edi, lekin hammasi oʻsha yerdan boshlandi.</p></li>
-<li class="rv"><small>4-sentabr, 2026</small><h3>Kasalxona hovlisi</h3><p>Kechqurun kasalxonaning hovlisiga bordik, rasmga tushdik, gaplashdik. 2 soatdan oshib ketganini ham sezmay qoldik.</p><figure class="tph"><button type="button" class="tpb" data-full="photos/kasalxona-hovlisi-1200.jpg" aria-label="Rasmni kattalashtirish"><img src="photos/kasalxona-hovlisi-640.jpg" srcset="photos/kasalxona-hovlisi-640.jpg 640w, photos/kasalxona-hovlisi-1200.jpg 1200w" sizes="(max-width:600px) 72vw, 300px" width="640" height="847" alt="Kasalxona hovlisida ikkalamizning uzun soyalarimiz, 4-sentabr 2026, kechqurun" loading="lazy" decoding="async"></button><figcaption>Ikkimizning soyamiz</figcaption></figure></li>
 <li class="rv"><small>Faqat ikkalamizniki</small><h3>Bizning soʻzlarimiz</h3><p>“Boʻq” va “moldi boʻqi” deb hazillashardik. Boshqalarga qiziq tuyular, lekin bizga juda yaqin edi.</p></li>
-<li class="rv"><small>Uying yonida</small><h3>Kichik uchrashuvlar</h3><p>Sen turadigan uyning yonida uchrashardik, kechalari uzoq gaplashardik. Biz bir-birimizni tinglashni yaxshi koʻrardik.</p></li></ul>
+<li class="rv"><small>Uying yonida</small><h3>Kichik uchrashuvlar</h3><p>Sen turadigan uyning yonida uchrashardik, kechalari uzoq gaplashardik. Biz bir-birimizni tinglashni yaxshi koʻrardik.</p></li>
+<li class="rv"><small>4-sentabr, 2026</small><h3>Kasalxona hovlisi</h3><p>Kechqurun kasalxonaning hovlisiga bordik, rasmga tushdik, gaplashdik. 2 soatdan oshib ketganini ham sezmay qoldik.</p><figure class="tph"><button type="button" class="tpb" data-full="photos/kasalxona-hovlisi-1200.jpg" aria-label="Rasmni kattalashtirish"><img src="photos/kasalxona-hovlisi-640.jpg" srcset="photos/kasalxona-hovlisi-640.jpg 640w, photos/kasalxona-hovlisi-1200.jpg 1200w" sizes="(max-width:600px) 72vw, 300px" width="640" height="847" alt="Kasalxona hovlisida ikkalamizning uzun soyalarimiz, 4-sentabr 2026, kechqurun" loading="lazy" decoding="async"></button><figcaption>Ikkimizning soyamiz</figcaption></figure></li></ul>
 <p class="sorry rv">Bularni eslasam, eng yaqin odamimni oʻzim uzoqlashtirganimni tushunaman.</p></div></section>
 
 <section class="pg" id="p-tanqid"><div class="wrap"><div class="sec rv"><div class="band"></div><h2>Tanqid</h2><p class="lead">Bu yerda ikkimiz ham ochiq gapiramiz. Ayblash uchun emas, bir-birimizni tushunish uchun.</p><p class="mut">Bu yerga yozilganini saytni ochgan hamma koʻradi. Har kim faqat oʻzi yozganini oʻzgartira yoki oʻchira oladi.</p><p class="mut" id="cr-note"></p><input id="crname" class="crt" maxlength="40" style="max-width:320px" placeholder="Ismingni yoz (shart emas)" aria-label="Ism"></div>
@@ -556,15 +566,8 @@ body.lopen #lbody{animation:lin .9s ease both}
 <div class="sec mx reply rv" id="reply"><div class="gl"><div class="band"></div><h3>Javobing</h3><p class="mut">Xohlasang, shu yerdan javob ber. Javobing faqat Farkhodga boradi, boshqa hech kim koʻrmaydi.</p><div class="rf"><div class="rch" role="group" aria-label="Javobing"><button class="b g" type="button" aria-pressed="false" data-r="Kechirdim">Kechirdim</button><button class="b g" type="button" aria-pressed="false" data-r="Gaplashaylik">Gaplashaylik</button><button class="b g" type="button" aria-pressed="false" data-r="Menga vaqt kerak">Menga vaqt kerak</button><button class="b g" type="button" aria-pressed="false" data-r="Hali bilmayman">Hali bilmayman</button></div><textarea id="rtx" class="crt" rows="3" maxlength="1000" placeholder="Yana nimadir qoʻshmoqchimisan? (shart emas)" aria-label="Qoʻshimcha soʻz"></textarea><div class="ctr"><button class="b" id="rsend" type="button" disabled>Javobni yuborish</button></div></div><div class="rdone" hidden><p class="sorry" id="rmsg"></p><div class="ctr" id="rtg" hidden><a class="b" href="https://t.me/ffarxod" target="_blank" rel="noopener">Telegram’da yozish</a></div><button class="skip" type="button" id="ragain">Boshqa javob yuborish</button></div><p class="mut ctr" id="rst" aria-live="polite"></p></div></div></div></section>
 <section class="pg" id="p-vada"><div class="wrap"><div class="sec rv"><div class="band"></div><h2>Vaʼdalarim</h2><p class="lead">Katta gaplar emas, oddiy narsalar.</p></div>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="gl rv"><h3>Tinchlik</h3><p>Janjalda tinch boʻlaman, ovozimni koʻtarmayman.</p></div><div class="gl rv" style="--d:1"><h3>Ochiqlik</h3><p>Jim qolib ketmayman. Muammo boʻlsa, ochiq gaplashib, oxirigacha hal qilamiz.</p></div><div class="gl rv" style="--d:2"><h3>Tinglash</h3><p>Avval seni tinglayman, keyin javob beraman.</p></div></div>
-<div class="gl mx rv ctr" style="margin-top:44px"><h2>Ovozingni eshitgim keladi</h2><p>Xohlasang, Telegram’da yoz yoki qoʻngʻiroq qil.</p><div><a class="b" id="wa" href="https://t.me/ffarxod" target="_blank" rel="noopener">Telegram’da yozish</a> <button class="b g" id="wtb">Menga biroz vaqt kerak</button></div><p id="wt" class="sorry" hidden>Tushunaman. Shoshilma, men shu yerdaman.</p><p class="mut" style="margin-top:18px">Farkhod</p></div></div></section> <section class="pg" id="p-oyinlar"><div class="wrap"><div class="sec rv"><div class="band"></div><h2>Oʻyinlar</h2><p class="lead">Xohlasang oʻynab koʻr, hech narsa majburiy emas. Pastdan birini tanla.</p></div>
-<div class="gbtn rv"><button class="b g" data-g="ct" data-fb="🍫">Sevimlilaringni tut</button><button class="b g" data-g="sh" data-fb="🎈">Sharlar</button><button class="b g" data-g="st" data-fb="✨">Yulduzlar</button><button class="b g" data-g="wi" data-fb="🔮">Orzu mashinasi</button></div>
-<div id="gpanels">
-<div class="gp gl ctr mx" id="g-ct" hidden><h3>Sevimli narsalaringni tut</h3><p class="mut">Tushib kelayotgan narsalarga bos. 25 soniyang bor.</p><div id="arena"></div><div id="cnt">0</div><p id="gm" class="mut"></p><button class="b" id="gb">Boshladik</button></div>
-<div class="gp gl ctr mx" id="g-sh" hidden><h3>Sharlarni yorib koʻr</h3><p class="mut">Har bir shar yorilganda bitta harf ochiladi. Nima yozilganini oxirida koʻrasan.</p><div id="sky"></div><div id="sm" aria-live="polite"></div><button class="b" id="sb">Sharlarni qoʻyib yuboraman</button></div>
-<div class="gp gl ctr mx" id="g-st" hidden><h3>Yulduzlarni ulab koʻr</h3><p class="mut">1 dan 12 gacha tartib bilan bossang, nimadir chiqadi.</p><svg id="cs" viewBox="0 0 300 260" role="group" aria-label="Yulduzlar"></svg><p id="cm" class="mut"></p><button class="b g" id="cb">Qaytadan</button></div>
-<div class="gp gl ctr mx" id="g-wi" hidden><h3>Orzu mashinasi</h3><p class="mut">Bos, bugunga bir tilak chiqadi.</p><p id="wm" style="font:italic 500 24px/1.4 'Cormorant Garamond',serif;color:var(--hd);min-height:6em">…</p><button class="b" id="wb">Orzu olish</button></div></div>
- <div class="sec rv"><div class="band"></div><h2>Biz haqimizda test</h2><p class="lead">Uchta savol. Javobini bilasan, deb oʻylayman.</p></div>
-<div class="gl mx rv ctr"><div id="qz"></div></div></div></section>
+<div class="gl mx rv ctr" style="margin-top:44px"><h2>Ovozingni eshitgim keladi</h2><p>Xohlasang, Telegram’da yoz yoki qoʻngʻiroq qil.</p><div><a class="b" id="wa" href="https://t.me/ffarxod" target="_blank" rel="noopener">Telegram’da yozish</a> <button class="b g" id="wtb">Menga biroz vaqt kerak</button></div><p id="wt" class="sorry" hidden>Tushunaman. Shoshilma, men shu yerdaman.</p><p class="mut" style="margin-top:18px">Farkhod</p></div></div></section> <section class="pg" id="p-oyinlar"><div class="wrap"><div class="sec rv"><div class="band"></div><h2>Oʻyinlar</h2><p class="lead">Bosh qotiradigan toʻrtta jumboq. Hammasi mantiq bilan yechiladi, taxmin kerak emas. Gulzor va Yoʻlakda har kuni yangi jumboq chiqadi.</p></div>
+<div class="gms rv"><button class="gmc" type="button" data-game="gulzor"><span class="gmi" aria-hidden="true"><svg viewBox="0 0 48 48"><g stroke="#4b1d33" stroke-opacity=".35" stroke-width=".6"><rect x="4" y="4" width="13" height="13" fill="#f7c3d0"/><rect x="17" y="4" width="13" height="13" fill="#f7c3d0"/><rect x="30" y="4" width="14" height="13" fill="#cde6c5"/><rect x="4" y="17" width="13" height="13" fill="#c6dbf4"/><rect x="17" y="17" width="13" height="13" fill="#f6ebaa"/><rect x="30" y="17" width="14" height="13" fill="#cde6c5"/><rect x="4" y="30" width="13" height="14" fill="#c6dbf4"/><rect x="17" y="30" width="13" height="14" fill="#f6ebaa"/><rect x="30" y="30" width="14" height="14" fill="#d8ccf3"/></g><rect x="4" y="4" width="40" height="40" rx="4" fill="none" stroke="#4b1d33" stroke-width="1.6"/><g transform="translate(23.5 23.5) scale(.42)" fill="#d9466f"><ellipse rx="4.2" ry="6.4" cy="-5.6"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(72)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(144)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(216)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(288)"/><circle r="3.4" fill="#f4c542"/></g><g transform="translate(37 10.5) scale(.32)" fill="#d9466f"><ellipse rx="4.2" ry="6.4" cy="-5.6"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(72)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(144)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(216)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(288)"/><circle r="3.4" fill="#f4c542"/></g></svg></span><span class="gmt"><b>Gulzor</b><small>Har qator, ustun va gulzorga bittadan gul. Gullar bir-biriga tegmasin.</small><em data-gp="gulzor"></em></span></button><button class="gmc" type="button" data-game="yolak"><span class="gmi" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="5" fill="#fff" fill-opacity=".55" stroke="#4b1d33" stroke-width="1.6"/><path d="M10 10H38V20H10V30H24V38H38" fill="none" stroke="#d95f85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 25v9" stroke="#4b1d33" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="10" r="5" fill="#8a2346"/><circle cx="38" cy="38" r="5" fill="#8a2346"/><text x="10" y="12.6" font-size="7" font-weight="700" text-anchor="middle" fill="#fff" font-family="Manrope,sans-serif">1</text><text x="38" y="40.6" font-size="7" font-weight="700" text-anchor="middle" fill="#fff" font-family="Manrope,sans-serif">2</text></svg></span><span class="gmt"><b>Yoʻlak</b><small>Bitta chiziq bilan hamma katakdan oʻt, raqamlar tartibida.</small><em data-gp="yolak"></em></span></button><button class="gmc" type="button" data-game="tortlik"><span class="gmi" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="5" width="40" height="8" rx="4" fill="#f6e3a6"/><rect x="4" y="15" width="40" height="8" rx="4" fill="#f8c3d3"/><g fill="#fff" fill-opacity=".7" stroke="#4b1d33" stroke-opacity=".3" stroke-width=".8"><rect x="4" y="26" width="8.5" height="7" rx="2"/><rect x="14.5" y="26" width="8.5" height="7" rx="2"/><rect x="25" y="26" width="8.5" height="7" rx="2"/><rect x="35.5" y="26" width="8.5" height="7" rx="2"/><rect x="4" y="35" width="8.5" height="7" rx="2"/><rect x="14.5" y="35" width="8.5" height="7" rx="2"/><rect x="25" y="35" width="8.5" height="7" rx="2"/><rect x="35.5" y="35" width="8.5" height="7" rx="2"/></g><rect x="14.5" y="26" width="8.5" height="7" rx="2" fill="#8a2346"/><rect x="35.5" y="35" width="8.5" height="7" rx="2" fill="#8a2346"/></svg></span><span class="gmt"><b>Toʻrtlik</b><small>16 ta soʻz, toʻrtta yashirin guruh. Tuzoqlarga ehtiyot boʻl.</small><em data-gp="tortlik"></em></span></button><button class="gmc" type="button" data-game="rasm"><span class="gmi" aria-hidden="true"><svg viewBox="0 0 48 48"><g fill="#fff" fill-opacity=".55" stroke="#4b1d33" stroke-opacity=".25" stroke-width=".6"><rect x="6" y="9" width="7" height="7"/><rect x="13" y="9" width="7" height="7"/><rect x="20" y="9" width="7" height="7"/><rect x="27" y="9" width="7" height="7"/><rect x="34" y="9" width="7" height="7"/><rect x="6" y="16" width="7" height="7"/><rect x="13" y="16" width="7" height="7"/><rect x="20" y="16" width="7" height="7"/><rect x="27" y="16" width="7" height="7"/><rect x="34" y="16" width="7" height="7"/><rect x="6" y="23" width="7" height="7"/><rect x="13" y="23" width="7" height="7"/><rect x="20" y="23" width="7" height="7"/><rect x="27" y="23" width="7" height="7"/><rect x="34" y="23" width="7" height="7"/><rect x="6" y="30" width="7" height="7"/><rect x="13" y="30" width="7" height="7"/><rect x="20" y="30" width="7" height="7"/><rect x="27" y="30" width="7" height="7"/><rect x="34" y="30" width="7" height="7"/><rect x="6" y="37" width="7" height="7"/><rect x="13" y="37" width="7" height="7"/><rect x="20" y="37" width="7" height="7"/><rect x="27" y="37" width="7" height="7"/><rect x="34" y="37" width="7" height="7"/></g><g fill="#d9466f"><rect x="13.2" y="9.0" width="7" height="7"/><rect x="27.6" y="9.0" width="7" height="7"/><rect x="6.0" y="16.2" width="7" height="7"/><rect x="13.2" y="16.2" width="7" height="7"/><rect x="20.4" y="16.2" width="7" height="7"/><rect x="27.6" y="16.2" width="7" height="7"/><rect x="34.8" y="16.2" width="7" height="7"/><rect x="6.0" y="23.4" width="7" height="7"/><rect x="13.2" y="23.4" width="7" height="7"/><rect x="20.4" y="23.4" width="7" height="7"/><rect x="27.6" y="23.4" width="7" height="7"/><rect x="34.8" y="23.4" width="7" height="7"/><rect x="13.2" y="30.6" width="7" height="7"/><rect x="20.4" y="30.6" width="7" height="7"/><rect x="27.6" y="30.6" width="7" height="7"/><rect x="20.4" y="37.8" width="7" height="7"/></g><g font-family="Manrope,sans-serif" font-size="5" font-weight="700" fill="#8a2346"><text x="9" y="6.5">1 1</text><text x="1" y="13.6">2</text></g></svg></span><span class="gmt"><b>Yashirin rasm</b><small>Raqamlarga qarab boʻya, oxirida rasm chiqadi.</small><em data-gp="rasm"></em></span></button></div></div></section>
 
 <section class="pg" id="p-contact"><div class="wrap"><div class="sec rv ctr"><div class="band" style="margin:0 auto 18px"></div><h2>Aloqa</h2><p class="big" style="margin:.2em 0">Uni quyosh yonidan top.</p><p class="lead mx" style="text-align:center">Yoki shunchaki yoz, men javob beraman.</p><a class="b" href="https://t.me/ffarxod" target="_blank" rel="noopener">Telegram’da yozish</a></div></div></section>
 <div id="det"><div class="dw"><button class="b g" id="dback" style="margin:0">← Sevimlilarga qaytish</button><div id="dc"></div><div class="dn"><button class="b g" id="dp">‹ Oldingisi</button><button class="b g" id="dnx">Keyingisi ›</button></div></div></div>
@@ -657,7 +660,6 @@ const sp=n=>'https://open.spotify.com/'+(SPL[n]||'search/'+encodeURIComponent(n)
 const PH={'Raqamli qala':['Plaza_de_Espana,_Seville,_Spain.jpg','50% 50%'],'Yalı Çapkını':['Hekimbaşı_Salih_Efendi_Yalısı_on_the_Bosphorus,_Turkey001.jpg','50% 50%'],'Olivia Rodrigo':['Olivia_Rodrigo_at_White_House.jpg','50% 25%'],'KATSEYE':['KATSEYE_in_2024.jpg','50% 30%'],'Jennie va Lisa':['Blackpink_PUBG_210321.jpg','50% 25%'],'Laghman':['Uyghur_Lagman.jpg','50% 50%'],'Kit Kat':['Kit-Kat-Split_(crop).jpg','50% 50%'],'Fuse Tea':['Iced_tea.jpg','50% 50%'],'Mushuklar':['Orange_and_white_tabby_cat-Portrait-Hisashi-02.jpg','50% 35%'],'Yoz':['SunflowerSunset2.jpg','50% 50%'],'Oshpazlik va kinolar':['Griddle_pan.jpg','50% 50%']};
 const cU=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||500);
 const phU=f=>cU(PH[f.n][0]);
-const XP={ct:'Kit-Kat-Split_(crop).jpg',sh:'Colourful_helium_balloons_(2013)_-_2.jpg',st:'Starry_night_sky.jpg',wi:'Dandelion_seed_head_(Taraxacum_officinale).jpg',pion:"Paeonia_lactiflora_'Pink_Delight'.jpg"};
 const tn=(f,fb,c)=>`<span class="tn ${c||''}"><img src="${cU(f,120)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ld')" onerror="this.parentNode.classList.add('nf')"><i>${fb}</i></span>`;
 const phI=(f,c)=>PH[f.n]?`<span class="${c} ph"><img src="${phU(f)}" alt="${f.n}" loading="lazy" referrerpolicy="no-referrer" style="object-position:${PH[f.n][1]}" onload="this.parentNode.classList.add('ld')" onerror="this.parentNode.classList.add('nf')"><i>${f.e}</i></span>`:`<span class="${c}">${f.e}</span>`;
 const FV=[
@@ -673,7 +675,6 @@ const FV=[
 {e:'☀️',n:'Yoz',k:'Sevimli fasling',l:'Uzun kunlar, iliq kechalar',t:'Sening sevimli fasling. Bizning eng yaxshi suhbatlarimiz ham yoz kechasida boʻlgan edi.',f:['Shimoliy yarim sharda yoz iyundan avgustgacha.','Yilning eng uzun kuni 21-iyun atrofida.'],a:[]},
 {e:'🍳',n:'Oshpazlik va kinolar',p:'“Блинчик”larni pancake deb adashtirib, meni ham chalkashtirib tashlading-e, sen qiz. Nimadir pishirsang, Turkiyagayam pochta qilib chiqarvor, lokatsiya qoldiraman senga.',k:'Sevimli mashgʻulot',l:'Oshxona va kino',t:'Sen pishirishni ham, film koʻrishni ham yaxshi koʻrasan. Yaxshi film va oʻzing pishirgan taom: chiroyli oqshom.',f:['Oʻzbek oshxonasining klassikalari: palov, somsa, manti.','Yaxshi film koʻrish eng oddiy dam olish usullaridan biri.'],a:[]}];
 const Q=[['Moldi boʻqi, kel endi yarashaylik.','Farkhod'],['Muuuah, qoʻzim 😘','Farkhod'],['Boʻqqinam oʻzimmi','Farkhod'],['Fit check tashlamay qolding?','Farkhod'],['Goʻzalim, chiroying koʻzni qamashtiryapti.','Farkhod'],['Prinsessam, chichqoqcham.','Farkhod']];
-const WS=[['Bugun bir dona Kit Kat yoki sovuq Fuse Tea senga nasib qilsin.','Kit Kat'],['Yoz kechalaridagidek yaxshi kayfiyat tilayman.','Yoz'],['Bugun bir mushukcha seni suyib qolsin.','Mushuklar'],['Bugun yaxshi film, issiq laghman va tinch bir kech boʻlsin.','Laghman'],['Bugun koʻproq kul, Nozik.',0],['Hammasi yaxshi boʻlsin, Nozik.',0]];
 const BGS=[340,325,352,18,300,335,318,346,330,20].map(h=>`radial-gradient(60% 50% at 18% 18%,hsla(${h},90%,86%,.95),transparent),radial-gradient(55% 55% at 86% 82%,hsla(${h+25},85%,92%,.95),transparent)`);
 const au=$('#au'),mu=$('#mus');let ac,gn,fl2,ad=0;
 BGS.forEach(g=>{const d=document.createElement('div');d.className='bgl';d.style.backgroundImage=g;$('#bgs').append(d)});
@@ -735,8 +736,7 @@ B.addEventListener('pointerup',()=>{if(!held)return;held=0;B.classList.remove('h
 addEventListener('pointerdown',e=>{if(!e.target.closest('#bear'))menu(0)},true);
 $('#bm1').onclick=()=>{menu(0);openChat()};$('#bm2').onclick=()=>{menu(0);cyc(1)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
-$('#hg').innerHTML=[1,2,3,4,5,6].map((i,k)=>`<button class="hc rv" style="--d:${k}" data-fly="${i}" title="${['Kitobing, serialing, qoʻshiqlaring','Maktabdan yoz kechalarigacha','Ikkimiz ham aytadigan gaplar','Asosiy gapim','Endi qanday boʻlishim haqida','Xohlasang: oʻyinlar va uchta savol'][k]}"><b>${ST[i]}</b></button>`).join('');
-$$('[data-g]').forEach(b=>b.insertAdjacentHTML('afterbegin',tn(XP[b.dataset.g],b.dataset.fb)));
+$('#hg').innerHTML=[1,2,3,4,5,6].map((i,k)=>`<button class="hc rv" style="--d:${k}" data-fly="${i}" title="${['Kitobing, serialing, qoʻshiqlaring','Maktabdan yoz kechalarigacha','Ikkimiz ham aytadigan gaplar','Asosiy gapim','Endi qanday boʻlishim haqida','Bosh qotiradigan toʻrtta jumboq'][k]}"><b>${ST[i]}</b></button>`).join('');
 $('#fg').innerHTML=FV.map((f,i)=>`<button class="fc rv" style="--d:${i%4}" data-f="${i}">${phI(f,'e')}<b>${f.n}</b><small>${f.k}, ${f.l}</small><em>Batafsil →</em></button>`).join('');
 $('#pl').innerHTML=[['Olivia Rodrigo, deja vu',sp('Olivia Rodrigo deja vu')],['Olivia Rodrigo, traitor',sp('Olivia Rodrigo traitor')],['KATSEYE, Animal',sp('KATSEYE Animal')],['Jennie',sp('Jennie')],['Lisa',sp('Lisa')],['Ravyn Lenae, Love Me Not (bizning fon qoʻshigʻimiz)',sp('Ravyn Lenae Love Me Not')]].map(r=>`<div class="row"><b>${r[0]}</b><a class="b" target="_blank" rel="noopener" href="${r[1]}">Spotify’da ochish</a></div>`).join('');
 pgs.forEach((p,k)=>{const w=p.firstElementChild,u=k>=NM,pv=(k+NM-1)%NM,nx=(k+1)%NM;w.insertAdjacentHTML('beforeend',`<footer class="fb"><div class="fnav">${u?'<button data-go="0">‹ Bosh sahifa</button>':`<button data-go="${pv}">‹ ${ST[pv]}</button><button data-go="${nx}">${ST[nx]} ›</button>`}</div><div class="fsig"><svg class="fcr" viewBox="0 0 120 122" aria-hidden="true"><use href="#crest"/></svg><span>Farkhod · Nozik uchun</span></div><div class="flk"><button data-go="7">Aloqa</button></div><p class="fpv">Saytga kirilganda, kod terilganda va xabar yuborilganda taxminiy shahar, vaqt va qurilma turi Farkhodga koʻrinadi. IP manzil saqlanmaydi.</p></footer>`)});
@@ -778,8 +778,8 @@ function go(i,nh,fx){i=(i+N)%N;const pv=pgs[cur];if(fx=='globe'&&pv!==pgs[i]){pv
 $$('.lk').forEach(b=>b.classList.toggle('cur',+b.dataset.i==i));$$('.bgl').forEach((d,k)=>d.classList.toggle('on',k==i));
 pgs[i].querySelectorAll('.rv').forEach(e=>{e.classList.remove('vis');void e.offsetWidth;io.observe(e)});
 shrink();off=0;const g=$('#ghost');g.style.opacity=0;setTimeout(()=>{g.textContent=GW[i];g.style.opacity=1},550);
-if(fx!='globe'){F.setFlower(i);F.burst(50);fnm(i)}if(R[i]=='tanqid'&&window.critLoad)critLoad();mood(...M[i]);document.body.classList.toggle('rd',R[i]==='kechirim');$('#rp').style.setProperty('--p',0);if(!nh)location.hash=R[i]}
-function route(){const [pg,d]=location.hash.slice(1).split('/'),i=R.indexOf(AL[pg]||pg);if(i<0)return;if(i!=cur)go(i,1);if(i===1&&d!==undefined&&FV[+d]){if(!($('#det').classList.contains('on')&&di===+d))openD(+d,'none')}else if($('#det').classList.contains('on'))closeD()}
+if(fx!='globe'){F.setFlower(i);F.burst(50);fnm(i)}if(R[i]=='tanqid'&&window.critLoad)critLoad();if(R[i]==='oyinlar')loadGames().catch(()=>{});mood(...M[i]);document.body.classList.toggle('rd',R[i]==='kechirim');$('#rp').style.setProperty('--p',0);if(!nh)location.hash=R[i]}
+function route(){const [pg,d]=location.hash.slice(1).split('/'),i=R.indexOf(AL[pg]||pg);if(i<0)return;if(i!=cur)go(i,1);if(i===1&&d!==undefined&&FV[+d]){if(!($('#det').classList.contains('on')&&di===+d))openD(+d,'none')}else if($('#det').classList.contains('on'))closeD();if(R[i]==='oyinlar'&&d&&!document.body.classList.contains('gxo'))openGame(d,1)}
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');addEventListener('pointerdown',e=>{if(RMQ.matches)return;const t=e.target.closest&&e.target.closest('button,a.b,.lk,.brand,.fc,.hc,.st');if(!t||t.disabled||(t.closest('#bear')&&!t.closest('#bmenu'))||t.classList.contains('fall')||t.classList.contains('bl'))return;try{t.animate([{scale:1},{scale:.93,offset:.35},{scale:1}],{duration:320,easing:'cubic-bezier(.3,.7,.4,1.5)'})}catch(err){}},{passive:true});
 addEventListener('hashchange',route);
 (function(){/* night mode */const thm=$('#thm'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),meta=document.querySelector('meta[name="theme-color"]');
@@ -819,14 +819,11 @@ $('#ragain').onclick=()=>{box.querySelector('.rdone').hidden=true;box.querySelec
 const prev=LS2.get('javob');if(prev&&MSG[prev.c])done(prev.c)})();
 
 {const big=$('#p-kechirim .big');let done=0;if(big&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done&&R[cur]==='kechirim'){done=1;setTimeout(()=>{F.burst(220);forceDance('disco')},700)}}),{threshold:.9}).observe(big)}
-let stp=0;$('#gb').onclick=()=>{const a=$('#arena');let n=0,t=0;a.innerHTML='';$('#cnt').textContent=0;$('#gm').textContent='';$('#gb').disabled=true;const E=[['Kit Kat','🍫'],['Laghman','🍜'],['Mushuklar','🐱'],['Fuse Tea','🧃'],['Yoz','☀️'],['Oshpazlik va kinolar','🍳'],[0,'🌸']];
-const iv=setInterval(()=>{if(++t>40){clearInterval(iv);setTimeout(()=>{$('#gb').disabled=false;$('#gb').textContent='Yana oʻynaymizmi?';$('#gm').textContent='Zoʻr, '+n+' ta tutding!';F.burst(120)},3600);return}
-const e=document.createElement('button');e.className='fall';{const q=E[Math.random()*E.length|0];e.setAttribute('aria-label',q[0]||'Pion gul');e.innerHTML=`<img src="${cU(q[0]?PH[q[0]][0]:XP.pion,120)}" alt="" draggable="false" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${q[1]}'">`}e.style.left=Math.random()*82+'%';e.style.animationDuration=3.4+Math.random()*2+'s';const hit=ev=>{if(ev&&ev.cancelable)ev.preventDefault();if(e.dataset.hit)return;const now=performance.now();if(ev&&ev.type==='click'&&now-(a._lh||0)<450)return;if(ev&&ev.type==='pointerdown')a._lh=now;e.dataset.hit=1;$('#cnt').textContent=++n;F.burst(14);e.style.pointerEvents='none';try{e.animate([{opacity:1,scale:1},{opacity:0,scale:1.7}],{duration:240,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove()}catch(err){e.remove()}};e.onpointerdown=hit;e.onclick=hit;e.onanimationend=()=>e.remove();a.appendChild(e)},620)};
-$('#wb').onclick=()=>{const w=WS[Math.random()*WS.length|0],m=$('#wm');m.innerHTML=tn(w[1]?PH[w[1]][0]:XP.pion,'🌸','big');m.append(document.createTextNode(w[0]));F.burst(60)};
-(function(){const Qz=[['Biz qaysi yili tanishganmiz?',['2021','2022','2023'],1,'Toʻgʻri, 2022. Yangi maktabda boshlangan edi.'],['Kasalxona hovlisida necha soat gaplashdik?',['30 daqiqa','1 soat','2 soatdan koʻproq'],2,'2 soatdan oshdi, lekin menga baribir kam tuyuldi.'],['Faqat ikkalamiz tushunadigan soʻz qaysi?',['jonim','boʻq','azizim'],1,'Boʻq, albatta :) Faqat ikkalamizning tilimiz.']];let i=0,sc=0;const Bx=$('#qz');
-(function r(){const q=Qz[i];Bx.innerHTML=`<h3>${q[0]}</h3>`+q[1].map((o,j)=>`<button class="b g opt" data-j="${j}">${o}</button>`).join('')+'<p id="qn"></p>';
-Bx.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const w=+b.dataset.j==q[2];if(w)sc++;F.burst(24);$('#qn').textContent=(w?'Toʻgʻri! ':'Deyarli topding :) ')+q[3];Bx.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-setTimeout(()=>{++i<Qz.length?r():(Bx.innerHTML=`<h3>${sc}/3. Koʻrdingmi, eslaydigan yaxshi narsalarimiz koʻp edi.</h3><button class="b g" id="qr">Qaytadan</button>`,$('#qr').onclick=()=>{i=0;sc=0;r()})},1800)})})()})();
+/* games live in games.js and load only when needed */
+let gxP=null;
+function loadGames(){if(window.GX)return Promise.resolve(window.GX);return gxP||(gxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/games.js';s.onload=()=>window.GX?ok(window.GX):no();s.onerror=()=>{gxP=null;no()};document.head.append(s)}))}
+function openGame(g,fromRoute){loadGames().then(G=>{if(R[cur]==='oyinlar')G.open(g,null,fromRoute)}).catch(()=>{const p=document.querySelector('[data-gp="'+g+'"]');if(p)p.textContent='Oʻyinni yuklab boʻlmadi. Internetni tekshirib, qayta bos.'})}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-game]');if(c)openGame(c.dataset.game)});
 $('#wtb').onclick=()=>$('#wt').hidden=false;
 const fxs=$$('.fx');let tx=0,ty=0,px=0,py=0,sc=0;
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});addEventListener('wheel',e=>bump+=e.deltaY*.4,{passive:true});
@@ -834,20 +831,6 @@ addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.conta
 (function A(){requestAnimationFrame(A);px+=(tx-px)*.06;py+=(ty-py)*.06;sc+=(cur*160+off+bump-sc)*.05;bump*=.93;
 fxs.forEach(e=>{const d=+e.dataset.d,s=e.dataset.s?sc*d*.004:0;e.style.transform=`translate3d(${px*d}px,${py*d+s}px,0)`})})();
 
-(function(){const MS='Sen men uchun juda qadrlisan, Nozik.',Ar=[...MS],sky=$('#sky'),sm=$('#sm'),sb=$('#sb'),C=['#f58fb0','#ffc7d8','#fff3ef','#e0698c','#f3a2bb','#d6a856'];let n=0,iv=0;
-sb.onclick=()=>{n=0;sm.textContent='';sky.innerHTML='';sb.disabled=true;clearInterval(iv);iv=setInterval(()=>{if(n>=Ar.length||!$('#p-oyinlar').classList.contains('on'))return;const b=document.createElement('button');b.className='bl';b.setAttribute('aria-label','Shar');b.style.cssText=`left:${Math.random()*80+4}%;--c:${C[Math.random()*6|0]}`;sky.append(b);const w=Math.random()*60-30,a=b.animate([{transform:'translate(0,0)'},{transform:`translate(${w}px,-210px)`},{transform:`translate(${-w}px,-440px)`}],{duration:4200+Math.random()*2200});a.onfinish=()=>b.remove();
-const pop=ev=>{if(ev&&ev.cancelable)ev.preventDefault();if(b.dataset.hit)return;b.dataset.hit=1;b.style.pointerEvents='none';try{a.pause()}catch(err){}try{b.animate([{opacity:1,scale:1},{opacity:0,scale:1.5}],{duration:200,easing:'ease-out',fill:'forwards'}).onfinish=()=>b.remove()}catch(err){b.remove()}sm.textContent+=Ar[n++];F.burst(12);if(n>=Ar.length){clearInterval(iv);F.burst(160);sb.disabled=false;sb.textContent='Yana yorib koʻraymi?'}};b.onpointerdown=pop;b.onclick=pop},650)}})();
-function csInit(){const S=$('#cs'),NS='http://www.w3.org/2000/svg',mk=(q,t,a)=>{const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);q.append(e);return e};S.innerHTML='';let k=0;
-const Pt=[...Array(12)].map((_,i)=>{const t=Math.PI*2*i/12;return[150+16*Math.sin(t)**3*7.6,118-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*7.6]});
-for(let i=0;i<38;i++)mk(S,'circle',{cx:Math.random()*300,cy:Math.random()*260,r:Math.random()*1.2+.3,class:'tw',style:`animation-delay:${Math.random()*3}s`});
-const L=mk(S,'g',{}),Hf=mk(S,'path',{d:'',fill:'url(#gp)','fill-opacity':0,class:'hf'});$('#cm').textContent='1 dan 12 gacha tartib bilan bos.';
-Pt.forEach((p,i)=>{const g=mk(S,'g',{class:'st'+(i?'':' nx'),tabindex:0,role:'button','aria-label':'Yulduz '+(i+1)});mk(g,'circle',{cx:p[0],cy:p[1],r:13,fill:'transparent'});mk(g,'circle',{cx:p[0],cy:p[1],r:6.5,class:'sc'});mk(g,'text',{x:p[0],y:p[1]-11,'text-anchor':'middle'}).textContent=i+1;
-const hit=()=>{if(i!=k){g.classList.remove('bad');void g.getBoundingClientRect();g.classList.add('bad');return}
-if(k>0){const a=Pt[k-1];mk(L,'line',{x1:a[0],y1:a[1],x2:p[0],y2:p[1],class:'ln'})}
-g.classList.add('on');g.classList.remove('nx');k++;F.burst(16);const nx=S.querySelectorAll('.st')[k];if(nx)nx.classList.add('nx');
-if(k==12){mk(L,'line',{x1:p[0],y1:p[1],x2:Pt[0][0],y2:Pt[0][1],class:'ln'});Hf.setAttribute('d','M'+Pt.map(q=>q.join(',')).join('L')+'Z');Hf.setAttribute('fill-opacity',.55);$('#cm').textContent='Qara, yurak chiqdi.';F.burst(160)}};
-g.onclick=hit;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' ')hit()}})}
-csInit();$('#cb').onclick=csInit;
 const nz=s=>s.toLowerCase().replace(/[ʻʼ‘’`´]/g,"'"),CH=$('#chat'),CL=$('#cl');let hist=[],smp,busy=0;
 const J=['Mushuk kompyuter yonida nima qiladi? Sichqonchani poylaydi!','Kit Kat nega hech qachon yolgʻiz qolmaydi? Doim 4 ta doʻsti bor.','Ayiqchadan “Eng sevimli taoming qaysi?” deb soʻrashibdi. U “Laghman, uni cheksiz choʻzsa boʻladi!” debdi.'];
 const SYS='Sen Nozik uchun yasalgan saytdagi kichkina pushti ayiqchasan. Gaplashayotgan odam — Nozik; saytni unga atab Farkhod yasagan. Oʻzbekcha (lotin yozuvi), oddiy gapirish tilida, iliq va biroz hazilkash boʻl. 2-3 qisqa gap yoz; rasmiy, quruq yoki robotdek gapirma; emojini kam ishlat. Nozik boshqa tilda yozsa, oʻsha tilda javob ber. Sen Farkhod emassan, uning nomidan gapirma va soʻz berma. Kechirim xati “Kechirim” sahifasida, u bilan gaplashish uchun “Vaʼdalarim” va “Aloqa” sahifalarida Telegram tugmasi bor: buni faqat soʻralganda yoki juda mos kelganda, bosimsiz eslat. Nozikni hech narsaga majburlama va kechirishga undama; uning his-tuygʻulari muhim. Nozikning sevimlilari: Uyghur laghman, Kit Kat, Fuse Tea, mushuklar, yoz, Olivia Rodrigo, KATSEYE, Jennie va Lisa, “Raqamli qala” kitobi, Yalı Çapkını serialı, oshpazlik va kinolar. Hazil ayta olasan, iqtibos keltira olasan, qoʻshiq va kitoblar haqida gaplasha olasan, saytda yoʻl koʻrsata olasan (goto_page), raqsga tushishing mumkin (bear_dance), sevimli narsa sahifasini ocha olasan (open_favourite). Aniq bilmagan faktlarni oʻylab topma. Sen sunʼiy intellektsan; soʻralsa, buni halol ayt.';
@@ -863,7 +846,7 @@ if(h("tug'ilgan",'birthday')){if(BDAY)return 'Tugʻilgan kuning muborak, Nozik! 
 if(h('necha kun','qancha vaqt','qachondan','birga ',"bo'ldi",'tanishgan','19-sentabr','19 sentabr')){const d=Math.floor((Date.now()-(Date.UTC(2022,8,19)-5*36e5))/864e5);return '19-sentabr, 2022-yildan beri '+d+' kun oʻtdi. Bosh sahifada soniyalarigacha sanab turibman.'}
 if(h('javob')){go(4);return 'Xatning oxirida “Javobing” degan joy bor. Faqat xohlasang, shoshilma.'}
 if(h('oqqush','swan')){return 'Bosh sahifadagi oqqush — sening oqqushing. Uni bossang, suvda suzib ketadi.'}
-if(h('kasalxona','hovli','soya','rasm','photo')){go(2);return 'Xotiralar sahifasini ochdim. Kasalxona hovlisidagi rasm ham oʻsha yerda, 4-sentabr kuni olingan.'}
+if(h('kasalxona','hovli','soya','rasm','photo')&&!h('yashirin')){go(2);return 'Xotiralar sahifasini ochdim. Kasalxona hovlisidagi rasm ham oʻsha yerda, 4-sentabr kuni olingan.'}
 if(h('maktab','xotira','esla','tanish')){go(2);return 'Xotiralar sahifasini ochdim. Hammasi 2022-yilda yangi maktabda boshlangan edi.'}
 if(h(" bo'q",'moldi')){return pick(['Boʻq! Bu soʻzni faqat ikkingiz tushunasizlar, men sir saqlayman.','Moldi boʻqi... men bu sirni hech kimga aytmayman.'])}
 if(h('hazil','joke','kulgi','kuldir'))return J[Math.random()*J.length|0];
@@ -881,11 +864,11 @@ if(h('kit kat','shokolad')){openD(6);return 'Kit Kat! Menda ham xohish paydo bo�
 if(h('fuse','choy','ichimlik','snack')){openD(7);return 'Fuse Tea va Korzinkadan snack... rejangiz zoʻr.'}
 if(h('yoz fasl','summer','issiq')){openD(9);return 'Yoz, uzun kunlar va iliq kechalar.'}
 if(h('oshpaz','pishir','blinchik','блинчик','pancake','kino','film')){openD(10);return 'Blinchik bilan pancake farqini endi bilasanmi? :)'}
-if(h('orzu','tilak','wish')){go(6);gp('wi');return 'Orzu mashinasini ochdim. Bos, bugungi tilagingni ol.'}
-if(h('shar')){go(6);gp('sh');return 'Sharlarni yorib koʻr'}
-if(h('yulduz')){go(6);gp('st');return 'Yulduzlarni ulab koʻr'}
-if(h("o'yin",'game','zerik')){go(6);return 'Yur, oʻynaymiz. Zerikkaningda eng yaxshi dori.'}
-if(h('test','savol','quiz')){go(6);setTimeout(()=>{const q=$('#qz');q&&q.scrollIntoView({behavior:'smooth',block:'center'})},700);return 'Uchta savol, Oʻyinlar sahifasining oxirida. Bilasan, deb oʻylayman.'}
+if(h('gulzor')){go(6);openGame('gulzor');return 'Gulzorni ochdim. Har qator, ustun va gulzorga bittadan gul ek.'}
+if(h("yo'lak",'yolak')){go(6);openGame('yolak');return 'Yoʻlakni ochdim. 1 dan boshlab hamma katakdan oʻt.'}
+if(h("to'rtlik",'tortlik','test','savol','quiz','guruh')){go(6);openGame('tortlik');return 'Toʻrtlik: 16 ta soʻz, toʻrtta yashirin guruh. Omad!'}
+if(h('yashirin','nonogram','piksel')){go(6);openGame('rasm');return 'Yashirin rasmni ochdim. Raqamlarga qarab boʻya.'}
+if(h("o'yin",'game','zerik','jumboq','bugungi')){go(6);return 'Oʻyinlar sahifasini ochdim. Gulzor va Yoʻlakda har kuni yangi jumboq bor.'}
 if(h('tanqid')){go(3);return 'Tanqid sahifasini ochdim.'}
 if(h("va'da",'vada')){go(5);return 'Vaʼdalar sahifasi. Katta gaplar emas, oddiy narsalar.'}
 if(h('fikr','feedback','taklif')){go(4);return 'Xatning oxirida “Javobing” degan joy bor. U yerga yozganing toʻgʻri Farkhodga boradi.'}
@@ -917,8 +900,6 @@ async function send(x){const i=$('#ci'),t=(x||i.value).trim();if(!t)return;i.val
 $('#cq').innerHTML=['Hazil ayt','Farkhoddan bir gap','Necha kun boʻldi?','Tungi rejim','Qoʻshiq tavsiya qil','Oʻyin oʻynaymiz'].map(x=>`<button>${x}</button>`).join('');
 $('#cq').onclick=e=>{if(e.target.tagName=='BUTTON')send(e.target.textContent)};$('#csn').onclick=()=>send();$('#ci').onkeydown=e=>{if(e.key=='Enter')send()};$('#cx').onclick=()=>CH.classList.remove('on');
 
-function gp(k){const t=$('#g-'+k),was=!t.hidden;$$('.gp').forEach(x=>x.hidden=true);t.hidden=was;$$('[data-g]').forEach(b=>b.classList.toggle('cur',b.dataset.g==k&&!was));if(!was){F.burst(30);t.scrollIntoView({behavior:'smooth',block:'nearest'})}}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)gp(g.dataset.g)});
 (function(){const SEED=[
 {id:'s1',side:'me',text:'Men seni tinglay olmadim.'},
 {id:'s2',side:'her',text:'2024-yilda turkchada “hali ham boladek gapiryapsan, katta boʻl” degan eding. Oʻshanda bu gap meni juda xafa qildi, chunki menga hech kim bunday demagan edi. Balki hazillashgandirsan, lekin men uni ogʻir qabul qildim.'},
@@ -942,6 +923,6 @@ if(x.mine||(isAdm&&!/^s\d/.test(x.id))){const a=document.createElement('div');a.
 $$('.cradd').forEach(b=>b.onclick=()=>{const ta=b.parentElement.querySelector('.crt'),v=ta.value.trim();if(!v)return;act({action:'add',side:b.dataset.side,text:v,by:nameEl.value.trim()},()=>{ta.value='';F.burst(30)})});
 render();load();setInterval(()=>{if(pgs[cur].id=='p-tanqid'&&!document.hidden&&!busy&&!document.querySelector('#p-tanqid .cri textarea'))load()},60000);window.critLoad=load})();
 
-{const [pg,d]=location.hash.slice(1).split('/'),i0=R.indexOf(AL[pg]||pg);go(i0>=0?i0:0,1);if(i0===1&&d!==undefined&&FV[+d])openD(+d,'none')}
+{const [pg,d]=location.hash.slice(1).split('/'),i0=R.indexOf(AL[pg]||pg);go(i0>=0?i0:0,1);if(i0===1&&d!==undefined&&FV[+d])openD(+d,'none');else if(R[i0]==='oyinlar'&&d)openGame(d,1)}
 if(BDAY)setTimeout(()=>{card('Yaxshiyamki borsan!','Farkhod');forceDance('disco')},1200);
 </script></body></html>

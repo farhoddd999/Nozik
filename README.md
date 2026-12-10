@@ -8,7 +8,8 @@ engines, and the whole site is locked behind a 4-digit code (see **The lock** be
 | Path | What it is |
 |---|---|
 | `site/` | Everything visitors get. This folder is what Netlify publishes. |
-| `site/index.html` | The whole site in one file: pages, styles and scripts. Pages in order: Bosh, Sevimlilaring, Xotiralar, Tanqid, Kechirim (the letter), Vaʼdalarim, Oʻyinlar (games and the quiz, optional), and Aloqa. |
+| `site/index.html` | The whole site in one file: pages, styles and scripts. Pages in order: Bosh, Sevimlilaring, Xotiralar, Tanqid, Kechirim (the letter), Vaʼdalarim, Oʻyinlar (four puzzle games, optional), and Aloqa. |
+| `site/games.js` | The four games on the Oʻyinlar page (Gulzor, Yoʻlak, Toʻrtlik, Yashirin rasm). Loaded only when that page opens. Progress is kept in the browser. |
 | `site/song.m4a` | Background song (Ravyn Lenae — Love Me Not), loaded only when music starts. |
 | `site/og.jpg`, icons, `manifest.webmanifest` | Link preview picture, browser/home-screen icons. |
 | `site/lock.html` | The lock screen with the number keypad, shown until the right code is entered. |
@@ -50,7 +51,8 @@ All texts are in `site/index.html`:
 | Favourites (names, facts, links, personal notes `p:`) | `const FV=[` |
 | Farkhod's lines on the bear's postcards | `const Q=[` (the bear only shows them when she taps it; on 24 July it greets her by itself) |
 | Wishes in "Orzu mashinasi" | `const WS=[` |
-| Quiz questions (at the end of the Oʻyinlar page) | `const Qz=[` |
+| Toʻrtlik word groups (4 puzzles × 4 groups × 4 words) | `const GROUPS` in `site/games.js` |
+| Yashirin rasm pictures, names and captions | `const PICS` in `site/games.js` (`#` = filled; a new picture must be solvable by line logic alone) |
 | Starting Tanqid entries | `const SEED=[` |
 | Memories timeline (and its photo) | `id="p-xotira"` |
 | The letter | `id="p-kechirim"` |
@@ -104,6 +106,23 @@ Every page, photo, the song and the backend are locked. Opening any link shows
 - A 4-digit code is a gentle lock, not a vault: someone patient enough can still
   guess it over days. For a stronger lock, set `SITE_PIN` to a longer number (the
   keypad accepts only 4 digits, so also change `N=4` in `site/lock.html`).
+
+## Games
+
+The Oʻyinlar page has four puzzles (`site/games.js`):
+
+| Game | Idea | Levels |
+|---|---|---|
+| Gulzor | One flower in every row, column and coloured bed; flowers never touch | 8 (5×5 to 9×9) + a new one every day |
+| Yoʻlak | One line through every cell, passing the numbers in order; walls block | 8 (5×5 to 8×8) + a new one every day |
+| Toʻrtlik | 16 words, find the 4 hidden groups; 4 mistakes allowed | 4 |
+| Yashirin rasm | Fill cells from the number clues; a picture appears | 6 (heart, piyola, cat, tulip, moon, swan) |
+
+Every Gulzor and Yoʻlak puzzle, including each day's, has exactly one solution: the
+generator checks it with a solver. The daily puzzle is the same for everyone on a given
+day (Tashkent date). Undo, hints, checks, a timer, best times, a daily streak and
+"continue where you left off" are kept in the browser. Each game has its own link,
+for example `#oyinlar/gulzor`.
 
 ## Visit counter and where visitors come from
 
