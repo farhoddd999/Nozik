@@ -12,12 +12,11 @@
 import { getStore } from "@netlify/blobs";
 import { createHmac, randomUUID } from "node:crypto";
 import { json, clean, readJson, day } from "../lib/http.mjs";
-import { COOKIE, pin, token, sameText } from "../lib/auth.mjs";
+import { COOKIE, pin, token, secret, sameText } from "../lib/auth.mjs";
 import { notify } from "../lib/telegram.mjs";
 import { when } from "../lib/feedback.mjs";
 import { who as whoIs, lines } from "../lib/visitor.mjs";
 
-const MAX_AGE = 60 * 60 * 24 * 180; // stay unlocked on this device for 6 months
 const MAX_WRONG = 10;
 const WINDOW = 15 * 60 * 1000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -27,7 +26,7 @@ const later = (context, p) => (context?.waitUntil ? context.waitUntil(p) : p);
 export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const store = getStore({ name: "unlock", consistency: "strong" });
-  const who = `a/${createHmac("sha256", token()).update(String(context?.ip || "unknown")).digest("hex").slice(0, 32)}`;
+  const who = `a/${createHmac("sha256", secret()).update(String(context?.ip || "unknown")).digest("hex").slice(0, 32)}`;
   const now = Date.now();
   let tries = await store.get(who, { type: "json" });
   if (tries && now - tries.since > WINDOW) tries = null;
@@ -63,7 +62,8 @@ export default async (req, context) => {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
-      "set-cookie": `${COOKIE}=${token()}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; SameSite=Lax${secure}`,
+      // No Max-Age: a session cookie, gone when the browser or home-screen app closes.
+      "set-cookie": `${COOKIE}=${token()}; Path=/; HttpOnly; SameSite=Lax${secure}`,
     },
   });
 };

@@ -88,7 +88,11 @@ Every page, photo, the song and the backend are locked. Opening any link shows
 
 - The code is checked on the server (`netlify/functions/unlock.mjs`), never in the
   page, so it cannot be read from the page source.
-- The right code gives that browser a cookie that keeps it unlocked for 6 months.
+- The code is asked on every fresh open: from the home-screen icon, from a link or
+  in a new tab, and again after 10 minutes away from the site. Moving between pages
+  or reloading in the same open tab does not ask again.
+- The right code gives that browser a session cookie: it disappears when the browser
+  or home-screen app closes, and the server refuses it after 12 hours anyway.
   The link someone opened (for example `#dunyo/3`) is kept after unlocking.
 - Guessing is slowed down: every wrong code waits half a second, the keypad rests
   for 30 seconds after 5 wrong tries, and after 10 wrong codes in 15 minutes the

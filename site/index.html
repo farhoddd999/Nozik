@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="__SITE_URL__/og.jpg">
 <meta name="theme-color" content="#f6cdd9">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>/* ask for the code on every fresh open (home screen, link, new tab) and after 10 minutes away */(function(){var K="nz_open";function lock(){try{sessionStorage.removeItem(K)}catch(e){}window.NZL=1;document.documentElement.className+=" nzl";location.replace("/lock.html"+location.search+location.hash)}try{if(!sessionStorage.getItem(K)){lock();return}}catch(e){return}var away=0;document.addEventListener("visibilitychange",function(){if(document.hidden)away=Date.now();else if(away&&Date.now()-away>6e5)lock()});addEventListener("pageshow",function(e){try{if(e.persisted&&!sessionStorage.getItem(K))lock()}catch(x){}})})();</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -37,6 +38,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1c0a14;--bg2:#40142b;--ink:#ffeef3;--mut:#e0a9bc;--rose:#ff8fb1;--hd:#ffb3c8;--gold:#e7c27a;--glass:rgba(38,12,27,.55);--nav:rgba(34,10,24,.62);--ln:rgba(255,143,177,.3);color-scheme:dark}}
 :root[data-theme="dark"]{--bg1:#1c0a14;--bg2:#40142b;--ink:#ffeef3;--mut:#e0a9bc;--rose:#ff8fb1;--hd:#ffb3c8;--gold:#e7c27a;--glass:rgba(38,12,27,.55);--nav:rgba(34,10,24,.62);--ln:rgba(255,143,177,.3);color-scheme:dark}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html.nzl body{visibility:hidden}
 body{margin:0;height:100%;overflow:hidden;font:16px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1) 72%) var(--bg1)}
 #bgs{position:fixed;inset:0;z-index:0;overflow:hidden}
 .bgl{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(16px) saturate(1.1);opacity:0;transform:scale(1.1);transition:opacity 1.6s ease,transform 9s ease-out}
@@ -787,7 +789,7 @@ window.syncThm=()=>{const d=eff()==='dark';document.body.classList.toggle('night
 window.setTheme=t=>{root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}syncThm()};
 thm.onclick=()=>{setTheme(eff()==='dark'?'light':'dark');F.burst(30)};mq.addEventListener&&mq.addEventListener('change',syncThm);syncThm()})();
 var DEVM=(async()=>{try{const h=navigator.userAgentData&&await navigator.userAgentData.getHighEntropyValues(['model']);return(h&&h.model)||''}catch(e){return''}})();
-(function(){/* visit counter: time, rough city and device type (see the footer note) */let own=/[?&]admin=/.test(location.search);try{own=own||!!JSON.parse(localStorage.getItem('tanqid_admin')||'null')}catch(e){}try{if(!own&&!sessionStorage.getItem('vc')){sessionStorage.setItem('vc','1');DEVM.then(model=>fetch('/api/visit',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({model})})).catch(()=>{})}}catch(e){}})();
+(function(){/* visit counter: time, rough city and device type (see the footer note) */if(window.NZL)return;let own=/[?&]admin=/.test(location.search);try{own=own||!!JSON.parse(localStorage.getItem('tanqid_admin')||'null')}catch(e){}try{if(!own&&!sessionStorage.getItem('vc')){sessionStorage.setItem('vc','1');DEVM.then(model=>fetch('/api/visit',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({model})})).catch(()=>{})}}catch(e){}})();
 (function(){/* the letter in an envelope */const env=$('#env');let o=false;try{o=sessionStorage.getItem('letter_open')==='1'}catch(e){}if(o)document.body.classList.add('lopen');
 env.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');F.burst(80);try{sessionStorage.setItem('letter_open','1')}catch(e){}
 setTimeout(()=>{document.body.classList.add('lopen');const p=pgs[cur],b=$('#lbody');if(p&&b)p.scrollTo({top:Math.max(0,b.offsetTop-120),behavior:RMQ.matches?'auto':'smooth'})},RMQ.matches?0:1250)}})();

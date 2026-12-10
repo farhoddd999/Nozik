@@ -136,6 +136,7 @@ function shake(){
  setTimeout(()=>{row.classList.remove('shake');code='';render();busy=false},RM?150:460);
 }
 function enter(){
+ store('sessionStorage','nz_open','1'); // this tab may now show the site until it is closed
  row.classList.add('ok');vib(20);
  setTimeout(()=>document.body.classList.add('in'),RM?0:250);
  setTimeout(()=>{if(location.pathname==='/')location.reload();else location.replace('/'+location.search+location.hash)},RM?120:800);
