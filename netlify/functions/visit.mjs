@@ -1,6 +1,7 @@
 // Visit counter and the owner's private panel.
 // POST: the page reports one visit per browser session. Stored: the time, the
 //       rough city (as Netlify estimates it) and the device type. No IP address.
+//       Details are kept 90 days (netlify/lib/retention.mjs); the count stays.
 //       The site's footer tells visitors this.
 // GET:  the owner (with the admin key) sees today, the last 7 days, the total,
 //       the last 14 days, right/wrong lock codes and the 20 latest events.
@@ -10,6 +11,7 @@ import { json, readJson, day } from "../lib/http.mjs";
 import { unlocked } from "../lib/auth.mjs";
 import { isAdmin } from "../lib/admin.mjs";
 import { who } from "../lib/visitor.mjs";
+import { prune } from "../lib/retention.mjs";
 
 const RECENT = 20;
 const tsOf = (key) => Number(key.split("/")[2]?.split("-")[0]) || 0;
@@ -22,6 +24,8 @@ export default async (req, context) => {
     const body = await readJson(req);
     const now = Date.now();
     await store.setJSON(`v/${day(now)}/${now}-${randomUUID().slice(0, 8)}`, who(req, context, body?.model));
+    const clean = prune(now).catch(() => {});
+    if (context?.waitUntil) context.waitUntil(clean); else await clean;
     return json({ ok: true });
   }
 

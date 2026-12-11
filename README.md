@@ -73,13 +73,16 @@ messages are sent to Farkhod's Telegram through a bot.
 2. In Netlify → Environment variables, add `TELEGRAM_BOT_TOKEN` with the token as
    the value (nothing before or after it), then deploy.
 3. From your own Telegram account (@ffarxod), open the bot and press **Start**.
-4. Open `https://<site>/api/telegram?key=<TANQID_ADMIN_KEY>`. The page checks every
-   step and says in plain words what to fix. When everything is right it remembers
-   your chat, sends a test message and delivers any feedback that was waiting.
+4. Open `https://<site>/api/telegram` and type the admin key (`TANQID_ADMIN_KEY`) in
+   the box. The key goes in the form, not the link, so it stays out of your browser
+   history. The page checks every step and says in plain words what to fix. When
+   everything is right it remembers your chat, sends a test message and delivers any
+   feedback that was waiting.
 
 Telegram keeps a bot's messages for only 24 hours, so open the check page within a
-day of pressing Start. If you change bots or accounts, open it with `&reset=1` at the
-end. Feedback is always saved first, so nothing is lost while Telegram is not set up.
+day of pressing Start. If you change bots or accounts, press **Find my chat again** on
+that page. Feedback is always saved first, so nothing is lost while Telegram is not set
+up; delivered messages are kept apart from waiting ones, so sending stays quick.
 
 ## The lock
 
@@ -130,8 +133,9 @@ The site counts visits (`netlify/functions/visit.mjs`): one per browser visit. W
 each visit, each lock-code try and each message, it records the time, the rough city
 and country (Netlify estimates them from the connection, so they can be wrong) and the
 device type, phone model when the browser shares it, and the app it was opened in
-(`netlify/lib/visitor.mjs`). The IP address is never kept or sent. The site footer tells
-visitors this. Records from before this was added have no city or
+(`netlify/lib/visitor.mjs`). The IP address is never kept or sent. The city and device
+details are kept for 90 days; after that only the count remains (`netlify/lib/retention.mjs`,
+run once a day by a visit). The site footer tells visitors this. Records from before this was added have no city or
 device; that information was never collected, so it cannot be recovered.
 
 Your own browser is never counted once you have opened the admin link. With `TANQID_ADMIN_KEY` set, open `/?admin=<key>#tanqid` to see
@@ -141,6 +145,17 @@ events (visits, right and wrong codes) with time, city and device. Every wrong a
 right code also sends you a Telegram message with the time, city and device, and all
 other Telegram messages (feedback, the reply to the letter, Tanqid posts) carry the
 same lines. Your own tries are never counted.
+
+## Netlify notes
+
+- The live site is **noziyc.netlify.app**. An older copy, **nozik.netlify.app** (another Netlify
+  account), is connected to the same repository; `netlify.toml` makes it skip every build
+  (`ignore` checks the project name), so it stays on its last version and uses no build
+  credits. Delete that project in its Netlify account if it is no longer needed.
+- Photos are cached on phones for a week (`/photos/*` header), so they are not asked for
+  again on every open.
+- The right lock code always opens the site, even if storage has a hiccup: counting and
+  guess limits are best effort.
 
 ## Moderating Tanqid
 

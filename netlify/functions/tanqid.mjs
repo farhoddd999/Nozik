@@ -58,9 +58,10 @@ export default async (req, context) => {
     if ((await keys(store)).length >= MAX_ITEMS) return json({ error: "full" }, 429);
     const item = { id: randomUUID(), side, text, by: clean(body.by, MAX_NAME) || "Mehmon", ts: Date.now(), owner };
     await store.setJSON(`i/${item.ts}-${item.id}`, item);
-    await notify(
+    const ping = notify(
       `📝 Tanqid sahifasida yangi yozuv\n${item.by} · ${side === "me" ? "Farkhod haqida" : "Nozik haqida"}\nVaqt: ${when(item.ts)}${lines(who(req, context, body.model))}\n\n${text}`,
     );
+    if (context?.waitUntil) context.waitUntil(ping); else await ping; // Telegram in the background
   } else if (body.action === "edit" || body.action === "delete") {
     const id = clean(body.id, 80);
     const key = id && (await keys(store)).find((k) => k.endsWith(`-${id}`));

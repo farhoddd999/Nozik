@@ -4,6 +4,10 @@
   edge_functions = "netlify/edge-functions"
   # Fill in the site's own address for the link-preview tags (Netlify sets $URL).
   command = 'sed -i "s#__SITE_URL__#${URL}#g" site/index.html site/lock.html'
+  # The site lives at noziyc.netlify.app. An older copy of the project (nozik.netlify.app,
+  # another Netlify account) is connected to this repository too; it skips every build so
+  # it does not use credits. Netlify sets SITE_NAME to the project's name during builds.
+  ignore = 'test "$SITE_NAME" = "nozik"'
 
 # Save credits: only the main branch is built; branch and preview builds are skipped.
 [context.branch-deploy]
@@ -24,6 +28,12 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+# Photos never change: phones keep them for a week instead of asking again on every open.
+[[headers]]
+  for = "/photos/*"
+  [headers.values]
+    Cache-Control = "private, max-age=604800"
 
 [[headers]]
   for = "/song.m4a"

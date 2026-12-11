@@ -9,6 +9,9 @@
 // the window ends. Only a keyed hash of the connection address is kept for
 // that (never the address itself), and it is removed once the right code is
 // entered.
+//
+// Counting and limits are best effort: if storage is slow or unavailable, each
+// storage step gives up after LIMIT ms, so the right code still opens the site.
 import { getStore } from "@netlify/blobs";
 import { createHmac, randomUUID } from "node:crypto";
 import { json, clean, readJson, day } from "../lib/http.mjs";
@@ -21,14 +24,24 @@ const MAX_WRONG = 10;
 const WINDOW = 15 * 60 * 1000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const mark = (store, kind, now, w) => store.setJSON(`${kind}/${day(now)}/${now}-${randomUUID().slice(0, 8)}`, w);
+const LIMIT = 2000; // the storage client retries for up to 25 s; never wait that long
 const later = (context, p) => (context?.waitUntil ? context.waitUntil(p) : p);
+// Resolves with the result, or with the fallback on an error or after LIMIT ms.
+const safe = (fn, fallback, onSlow) =>
+  new Promise((resolve) => {
+    const t = setTimeout(() => { onSlow?.(); resolve(fallback); }, LIMIT);
+    const done = (v) => { clearTimeout(t); resolve(v); };
+    Promise.resolve().then(fn).then(done, () => done(fallback));
+  });
 
 export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const store = getStore({ name: "unlock", consistency: "strong" });
+  let store = await safe(() => getStore({ name: "unlock", consistency: "strong" }), null);
+  // once storage is slow, skip it for the rest of this request
+  const db = (fn, fallback) => (store ? safe(() => fn(store), fallback, () => { store = null; }) : Promise.resolve(fallback));
   const who = `a/${createHmac("sha256", secret()).update(String(context?.ip || "unknown")).digest("hex").slice(0, 32)}`;
   const now = Date.now();
-  let tries = await store.get(who, { type: "json" });
+  let tries = await db((s) => s.get(who, { type: "json" }), null);
   if (tries && now - tries.since > WINDOW) tries = null;
   if (tries && tries.n >= MAX_WRONG) {
     return json({ ok: false, wait: Math.ceil((tries.since + WINDOW - now) / 1000) }, 429);
@@ -41,18 +54,15 @@ export default async (req, context) => {
   if (!given || !sameText(given, pin())) {
     const n = (tries?.n || 0) + 1;
     const since = tries?.since || now;
-    await store.setJSON(who, { n, since });
-    if (!quiet) {
-      await mark(store, "w", now, w);
-      await later(context, notify(`❌ Kimdir notoʻgʻri kod terdi (oxirgi 15 daqiqada ${n}-urinish).\nVaqt: ${when(now)}${lines(w)}`));
-    }
-    await sleep(500);
+    await Promise.all([db((s) => s.setJSON(who, { n, since })), quiet ? null : db((s) => mark(s, "w", now, w)), sleep(500)]);
+    if (!quiet) await later(context, notify(`❌ Kimdir notoʻgʻri kod terdi (oxirgi 15 daqiqada ${n}-urinish).\nVaqt: ${when(now)}${lines(w)}`));
     return n >= MAX_WRONG ? json({ ok: false, wait: Math.ceil((since + WINDOW - now) / 1000) }, 429) : json({ ok: false }, 401);
   }
 
-  if (tries) await store.delete(who);
+  // Clear the guess counter and record the visit together (each capped at LIMIT);
+  // the Telegram ping goes in the background.
+  await Promise.all([tries ? db((s) => s.delete(who)) : null, quiet ? null : db((s) => mark(s, "r", now, w))]);
   if (!quiet) {
-    await mark(store, "r", now, w);
     const before = tries?.n ? `\nUndan oldin ${tries.n} marta notoʻgʻri kod terildi.` : "";
     await later(context, notify(`🔓 Kimdir kodni toʻgʻri terib, saytga kirdi.\nVaqt: ${when(now)}${lines(w)}${before}`));
   }

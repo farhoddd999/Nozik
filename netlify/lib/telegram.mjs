@@ -4,7 +4,7 @@
 //   1. Create a bot with @BotFather and put its token in the Netlify environment
 //      variable TELEGRAM_BOT_TOKEN (exactly this name, capital letters), then deploy.
 //   2. From the owner's Telegram account, open the bot and press Start.
-//   3. Open https://<site>/api/telegram?key=<TANQID_ADMIN_KEY>: it checks every
+//   3. Open https://<site>/api/telegram and type the admin key: it checks every
 //      step, connects the owner's chat and sends a test message.
 // The owner's chat is found by username (TELEGRAM_USERNAME, default ffarxod) and
 // remembered in Netlify Blobs. TELEGRAM_CHAT_ID can be set instead.
